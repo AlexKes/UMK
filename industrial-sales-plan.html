@@ -41,6 +41,8 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:0;color:var(--ink
 @media(max-width:760px){.kpi,.kpi.feature{padding:13px 14px}.workspace{gap:12px}.sidehead{padding:13px 16px}.sidehead h2{font-size:18px}}
 @media(min-width:1101px) and (max-width:1370px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .status{display:inline-block;border-radius:4px;padding:1px 6px;font-weight:650}.existing{background:#c6eed6;color:#15492c}.new{background:#cbdfff;color:#123e7a}.filterbar{align-items:start}.multi{position:relative;flex:1 1 145px;min-width:0}.multi summary{list-style:none;cursor:pointer}.multi summary::-webkit-details-marker{display:none}.multi summary small{color:#596879;font-size:11px}.multi summary strong{display:block;border:1px solid #c8d4e6;border-radius:6px;padding:6px 22px 6px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;position:relative;font-weight:500;font-size:13px}.multi summary strong:after{content:'▾';position:absolute;right:7px}.choices{position:absolute;background:white;border:1px solid #c9d5ea;border-radius:8px;padding:7px;min-width:100%;width:max-content;max-width:min(310px,88vw);max-height:280px;overflow:auto;box-shadow:0 8px 22px #17346724;z-index:6}.filterbar .choices label{display:flex;align-items:center;gap:7px;padding:5px;color:#172f54;font-size:13px;cursor:pointer}.choices input{accent-color:#163881}.multi:last-child .choices{right:0}.multi[open]{z-index:5}@media(max-width:600px){.multi{flex-basis:100%}.choices{width:100%;position:static;max-width:100%}}
+.client-totals{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.client-totals{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -423,20 +425,34 @@ function done(){changed();$('#dialog').close();}
 function clientDialog(id){
  if(id==='pool'){allocationDialog();return;}
  const c=clients.find(x=>x.id===id);if(!c)return;showing=id;
- const o=S.ov[id]||{c:{}},inScope=fits(c)||!S.scope,active=isActive(c);
- const body=ids.map(k=>{const z=o.c[k]||{},l=modelLine(c,k,(S.selected.includes(k)&&lineFits(c,k))||!S.scope,active);return '<tr><td class="name">'+categories[k]+'<br>'+badge(c,k)+'</td>'+voltd(c.b[k]||0)+'<td>'+numInput(z.d==null?null:monthlyDemand(c,k),'data-need="'+k+'" aria-label="Потребность '+categories[k]+'"',monthlyDemand(c,k,null)==null?'неизвестна':fv(monthlyDemand(c,k,null)))+'</td><td>'+(k==='mascarpone'?'—':numInput(manualGrowth(z,c.b[k]||0),'data-target="'+k+'" aria-label="Ручной прирост '+categories[k]+'"','по сценарию'))+'</td>'+voltd(l.plan,'target')+'</tr>';}).join('');
+ const o=S.ov[id]||{c:{}},active=isActive(c);
+ const totals={b:0,d:0,plan:0};
+ const body=ids.map(k=>{
+  const z=o.c[k]||{};
+  const line=modelLine(c,k,(S.selected.includes(k)&&lineFits(c,k))||!S.scope,active);
+  for(const field of Object.keys(totals))totals[field]+=line[field];
+  const baseDemand=monthlyDemand(c,k,null);
+  const annualDemand=z.d==null?null:line.d;
+  const demandInput=numInput(annualDemand,'data-need="'+k+'" aria-label="Потребность за год: '+categories[k]+'"',baseDemand==null?'неизвестна':fv(baseDemand*12));
+  const growthInput=k==='mascarpone'?'—':numInput(manualGrowth(z,c.b[k]||0),'data-target="'+k+'" aria-label="Ручной прирост '+categories[k]+'"','по сценарию');
+  return '<tr><td class="name">'+categories[k]+'<br>'+badge(c,k)+'</td>'+voltd(line.b)+'<td>'+demandInput+'</td><td>'+growthInput+'</td>'+voltd(line.plan,'target')+'</tr>';
+ }).join('');
+ const clientTotals='<section aria-label="Итого по всем категориям"><h4>Итого по всем категориям</h4><div class="kpis client-totals">'+
+  kpi('Прогноз 2026, т',nvol(totals.b),'')+
+  kpi('Потребность, т',nvol(totals.d),'')+
+  kpi('План 2027, т',nvol(totals.plan),'',true)+'</div></section>';
  const chips='<div class="tags"><span class="chip">'+esc(c.market)+'</span><span class="chip">'+esc(c.region)+'</span><span class="chip">'+(active?'Действующий':'Новый')+'</span></div>';
  const srcrows=c.sales.map(([r,n,k,v])=>'<tr><td class="name">'+esc(n)+'<small>«Продажи по группам», строка '+r+'</small></td><td>'+esc(k)+'</td>'+voltd(v)+'</tr>').join('');
- const notes='<p class="note">По маскарпоне показаны отгрузки и прогноз 2026 года. План 2027 равен прогнозу 2026 года.</p>'+(c.above?'<p class="notice">Сумма P и Q выше общего объёма O в рейтинге. В расчёте использованы P и Q по отдельности. При необходимости уточните потребность.</p>':'')+(c.type==='ship'?'<p class="note">В рейтинге эта строка помечена как отгрузки. P служит ориентиром потребности, Q в таких строках преимущественно рассчитан по выручке. Базу модель берёт из отчёта продаж.</p>':'')+'<p class="note">Минимальная потребность по категории равна прогнозу продаж 2026 года. В карточке оба значения показаны в тоннах за месяц.</p>';
+ const notes='<p class="note">По маскарпоне показаны отгрузки и прогноз 2026 года. План 2027 равен прогнозу 2026 года.</p>'+(c.above?'<p class="notice">Сумма P и Q выше общего объёма O в рейтинге. В расчёте использованы P и Q по отдельности. При необходимости уточните потребность.</p>':'')+(c.type==='ship'?'<p class="note">В рейтинге эта строка помечена как отгрузки. P служит ориентиром потребности, Q в таких строках преимущественно рассчитан по выручке. Базу модель берёт из отчёта продаж.</p>':'')+'<p class="note">Минимальная потребность по категории равна прогнозу продаж 2026 года. Прогноз, потребность и план показаны за год.</p>';
  const origin=c.raw?'<p>Рейтинг, лист B2B, строка '+esc(id.slice(1))+'. '+esc(sources[source(c,'mix')])+'. P: '+nvol(c.raw[0])+' т/мес. · Q: '+nvol(c.raw[1])+' т/мес.'+(c.loc?' · '+esc(c.loc):'')+'.</p>':'<p>'+esc(sources[source(c,'mix')])+'.</p>';
  const regionNote=c.regionSource?'<p class="subtle">Регион по источнику: '+esc(seed.clients.find(row=>row.id===id)?.region)+' · <a href="'+esc(c.regionSource)+'" target="_blank" rel="noopener noreferrer">Источник</a></p>':'';
- const card=chips+regionNote+'<h3>План поставок</h3><p>База рассчитана по отгрузкам. Введите прирост к среднемесячному прогнозу 2026 в т/мес. Для новых клиентов и категорий это прирост к декабрю. Заполненный ручной прирост фиксирует план этой категории относительно базы 2026 года. Ноль сохраняет базовый объём. Очистите поле, чтобы снова применять сценарий.</p><div class="editgrid">'+table('План клиента','<th>Категория</th><th>Прогноз 2026,<br>т/мес.</th><th>Потребность,<br>т/мес.</th><th>Ручной прирост,<br>т/мес.</th><th>План 2027,<br>т</th>',body)+'</div><div class="formgrid">'+(ids.some(k=>c.b[k]>0)?field('Месяц применения прироста действующих поставок','<select id="clientMonth">'+opt('','По сценарию','')+months.map((m,i)=>opt(i+1,m,o.m)).join('')+'</select>'):'')+(active?'':field('Вероятность сделки, %',numInput(o.win,'id="clientWin" max="100"',String(S.win))))+'</div><p class="subtle">Поля без значения используют параметры сценария. Годовой план обновится после сохранения.</p>'+notes+'<details class="carddetails"><summary>Исходные данные и отгрузки</summary>'+origin+(srcrows?table('Отгрузки клиента','<th>Имя в отчёте</th><th>Категория</th><th>Янв–сен 2026, т</th>',srcrows):'<p>В выгрузке нет сопоставленных отгрузок для этого клиента.</p>')+'<p>Моцарелла, факт за 9 месяцев: '+nvol((c.b.mozz||0)*seed.period)+' т.</p></details>';
+ const card=chips+regionNote+'<h3>План поставок</h3><p>База рассчитана по отгрузкам. Введите прирост к среднемесячному прогнозу 2026 в т/мес. Для новых клиентов и категорий это прирост к декабрю. Заполненный ручной прирост фиксирует план этой категории относительно базы 2026 года. Ноль сохраняет базовый объём. Очистите поле, чтобы снова применять сценарий.</p>'+clientTotals+'<div class="editgrid">'+table('План клиента','<th>Категория</th><th>Прогноз 2026, т</th><th>Потребность, т</th><th>Ручной прирост,<br>т/мес.</th><th>План 2027, т</th>',body)+'</div><div class="formgrid">'+(ids.some(k=>c.b[k]>0)?field('Месяц применения прироста действующих поставок','<select id="clientMonth">'+opt('','По сценарию','')+months.map((m,i)=>opt(i+1,m,o.m)).join('')+'</select>'):'')+(active?'':field('Вероятность сделки, %',numInput(o.win,'id="clientWin" max="100"',String(S.win))))+'</div><p class="subtle">Поля без значения используют параметры сценария. Годовой план обновится после сохранения.</p>'+notes+'<details class="carddetails"><summary>Исходные данные и отгрузки</summary>'+origin+(srcrows?table('Отгрузки клиента','<th>Имя в отчёте</th><th>Категория</th><th>Янв–сен 2026, т</th>',srcrows):'<p>В выгрузке нет сопоставленных отгрузок для этого клиента.</p>')+'<p>Моцарелла, факт за 9 месяцев: '+nvol((c.b.mozz||0)*seed.period)+' т.</p></details>';
  dialog(id.startsWith('r')?'Завод · B2B '+id.slice(1):'Карточка клиента',c.n,card,(S.ov[id]?btn('clearClient','Убрать свои цели'):'')+cancelSave('saveClient'));if($('#clientMonth'))$('#clientMonth').value=o.m||'';
 }
 function saveClient(){
  const c=clients.find(x=>x.id===showing), o={c:{}};for(const k of ids){
-  const d=num($('[data-need="'+k+'"]')),target=k==='mascarpone'?null:num($('[data-target="'+k+'"]'));
-  const z={};if(d!==null)z.d=monthlyDemand(c,k,d);if(target!==null)z.growth=target;if(Object.keys(z).length)o.c[k]=z;
+  const d=num($('[data-need="'+k+'"]'),12e11),target=k==='mascarpone'?null:num($('[data-target="'+k+'"]'));
+  const z={};if(d!==null)z.d=monthlyDemand(c,k,d/12);if(target!==null)z.growth=target;if(Object.keys(z).length)o.c[k]=z;
  }
  if($('#clientMonth')?.value)o.m=Number($('#clientMonth').value);
  if($('#clientWin')){const w=num($('#clientWin'),100);if(w!==null)o.win=w;}
