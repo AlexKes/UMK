@@ -80,7 +80,7 @@ const months=['Январь','Февраль','Март','Апрель','Май'
 const sources={rop:'Ропы',est:'Прогноз',ship:'Отгрузки УМК',user:'Введено вручную'};
 function source(c,k){
  if(c.type==='user'||S.ov[c.id]?.c?.[k]?.d!=null)return 'user';
- if(k!=='mix'&&k!=='mozz')return S.ov[c.id]?.c?.[k]?.growth!=null?'user':(c.b[k]||0)>0?'ship':null;
+ if(k!=='mix'&&k!=='mozz')return (S.ov[c.id]?.c?.[k]?.annualPlan!=null||S.ov[c.id]?.c?.[k]?.growth!=null)?'user':(c.b[k]||0)>0?'ship':null;
  if(k==='mozz'){
   if(c.b.mozz>0)return 'ship';
   if(c.type==='sales')return null;
@@ -208,7 +208,7 @@ function validate(v){
   
   for(const [k,z] of Object.entries(o.c)){
    if(!ids.includes(k)||!isObj(z))fail();a.c[k]={};
-   for(const [prop,x] of Object.entries(z)){if(!['d','target','growth'].includes(prop))fail();a.c[k][prop]=bounded(x,0,1e11);}
+   for(const [prop,x] of Object.entries(z)){if(!['d','target','growth','annualPlan'].includes(prop))fail();a.c[k][prop]=bounded(x,0,prop==='annualPlan'?24e11:1e11);}
    
   }
   t.ov[id]=a;
@@ -253,6 +253,23 @@ function modelLine(c,k,eligible,active){
   return l;
  }
  const kind=b>0?'core':active?'cross':'fresh';
+ // Keep the monthly distribution used by existing saved manual growth values.
+ if(own(z,'annualPlan')){
+  l.b=12*b;
+  l.d=12*d;
+  l.plan=z.annualPlan;
+  l.left=Math.max(0,l.d-l.plan);
+  if(kind==='core'){
+   const start=(o.m??1)-1;
+   const before=Math.min(b,l.plan/12);
+   const after=(l.plan-start*before)/(12-start);
+   l.m=l.m.map((_,i)=>i<start?before:after);
+  }else{
+   l.m=l.m.map((_,i)=>l.plan*(i+1)/78);
+  }
+  l[kind]=l.plan-l.b;
+  return l;
+ }
  const manual=manualGrowth(z,b);
  const useModel=eligible&&manual==null;
  const org=useModel&&S.on.organic?Math.min(Math.max(b,d),Math.max(0,b*(1+S.organic/100))):b;
@@ -434,8 +451,10 @@ function clientDialog(id){
   const baseDemand=monthlyDemand(c,k,null);
   const annualDemand=z.d==null?null:line.d;
   const demandInput=numInput(annualDemand,'data-need="'+k+'" aria-label="Потребность за год: '+categories[k]+'"',baseDemand==null?'неизвестна':fv(baseDemand*12));
-  const growthInput=k==='mascarpone'?'—':numInput(manualGrowth(z,c.b[k]||0),'data-target="'+k+'" aria-label="Ручной прирост '+categories[k]+'"','по сценарию');
-  return '<tr><td class="name">'+categories[k]+'<br>'+badge(c,k)+'</td>'+voltd(line.b)+'<td>'+demandInput+'</td><td>'+growthInput+'</td>'+voltd(line.plan,'target')+'</tr>';
+  const hasManualPlan=own(z,'annualPlan')||manualGrowth(z,c.b[k]??0)!=null;
+  const planCell=k==='mascarpone'?voltd(line.plan,'target'):
+   '<td class="target">'+numInput(hasManualPlan?line.plan:null,'data-target="'+k+'" aria-label="План 2027, т: '+categories[k]+'"',fv(line.plan))+'</td>';
+  return '<tr><td class="name">'+categories[k]+'<br>'+badge(c,k)+'</td>'+voltd(line.b)+'<td>'+demandInput+'</td>'+planCell+'</tr>';
  }).join('');
  const clientTotals='<section aria-label="Итого по всем категориям"><h4>Итого по всем категориям</h4><div class="kpis client-totals">'+
   kpi('Прогноз 2026, т',nvol(totals.b),'')+
@@ -446,13 +465,19 @@ function clientDialog(id){
  const notes='<p class="note">По маскарпоне показаны отгрузки и прогноз 2026 года. План 2027 равен прогнозу 2026 года.</p>'+(c.above?'<p class="notice">Сумма P и Q выше общего объёма O в рейтинге. В расчёте использованы P и Q по отдельности. При необходимости уточните потребность.</p>':'')+(c.type==='ship'?'<p class="note">В рейтинге эта строка помечена как отгрузки. P служит ориентиром потребности, Q в таких строках преимущественно рассчитан по выручке. Базу модель берёт из отчёта продаж.</p>':'')+'<p class="note">Минимальная потребность по категории равна прогнозу продаж 2026 года. Прогноз, потребность и план показаны за год.</p>';
  const origin=c.raw?'<p>Рейтинг, лист B2B, строка '+esc(id.slice(1))+'. '+esc(sources[source(c,'mix')])+'. P: '+nvol(c.raw[0])+' т/мес. · Q: '+nvol(c.raw[1])+' т/мес.'+(c.loc?' · '+esc(c.loc):'')+'.</p>':'<p>'+esc(sources[source(c,'mix')])+'.</p>';
  const regionNote=c.regionSource?'<p class="subtle">Регион по источнику: '+esc(seed.clients.find(row=>row.id===id)?.region)+' · <a href="'+esc(c.regionSource)+'" target="_blank" rel="noopener noreferrer">Источник</a></p>':'';
- const card=chips+regionNote+'<h3>План поставок</h3><p>База рассчитана по отгрузкам. Введите прирост к среднемесячному прогнозу 2026 в т/мес. Для новых клиентов и категорий это прирост к декабрю. Заполненный ручной прирост фиксирует план этой категории относительно базы 2026 года. Ноль сохраняет базовый объём. Очистите поле, чтобы снова применять сценарий.</p>'+clientTotals+'<div class="editgrid">'+table('План клиента','<th>Категория</th><th>Прогноз 2026, т</th><th>Потребность, т</th><th>Ручной прирост,<br>т/мес.</th><th>План 2027, т</th>',body)+'</div><div class="formgrid">'+(ids.some(k=>c.b[k]>0)?field('Месяц применения прироста действующих поставок','<select id="clientMonth">'+opt('','По сценарию','')+months.map((m,i)=>opt(i+1,m,o.m)).join('')+'</select>'):'')+(active?'':field('Вероятность сделки, %',numInput(o.win,'id="clientWin" max="100"',String(S.win))))+'</div><p class="subtle">Поля без значения используют параметры сценария. Годовой план обновится после сохранения.</p>'+notes+'<details class="carddetails"><summary>Исходные данные и отгрузки</summary>'+origin+(srcrows?table('Отгрузки клиента','<th>Имя в отчёте</th><th>Категория</th><th>Янв–сен 2026, т</th>',srcrows):'<p>В выгрузке нет сопоставленных отгрузок для этого клиента.</p>')+'<p>Моцарелла, факт за 9 месяцев: '+nvol((c.b.mozz||0)*seed.period)+' т.</p></details>';
+ const card=chips+regionNote+'<h3>План поставок</h3><p>Введите годовой объём в столбце «План 2027, т». Введённое значение применяется сразу ко всему году после сохранения. Пустое поле использует сценарий. Ноль задаёт нулевой план.</p>'+clientTotals+'<div class="editgrid">'+table('План клиента','<th>Категория</th><th>Прогноз 2026, т</th><th>Потребность, т</th><th>План 2027, т</th>',body)+'</div><div class="formgrid">'+(ids.some(k=>c.b[k]>0)?field('Месяц изменения объёма действующих поставок','<select id="clientMonth">'+opt('','По сценарию','')+months.map((m,i)=>opt(i+1,m,o.m)).join('')+'</select>'):'')+(active?'':field('Вероятность сделки, %',numInput(o.win,'id="clientWin" max="100"',String(S.win))))+'</div><p class="subtle">Поля без значения используют параметры сценария. Годовой план обновится после сохранения.</p>'+notes+'<details class="carddetails"><summary>Исходные данные и отгрузки</summary>'+origin+(srcrows?table('Отгрузки клиента','<th>Имя в отчёте</th><th>Категория</th><th>Янв–сен 2026, т</th>',srcrows):'<p>В выгрузке нет сопоставленных отгрузок для этого клиента.</p>')+'<p>Моцарелла, факт за 9 месяцев: '+nvol((c.b.mozz||0)*seed.period)+' т.</p></details>';
  dialog(id.startsWith('r')?'Завод · B2B '+id.slice(1):'Карточка клиента',c.n,card,(S.ov[id]?btn('clearClient','Убрать свои цели'):'')+cancelSave('saveClient'));if($('#clientMonth'))$('#clientMonth').value=o.m||'';
 }
 function saveClient(){
  const c=clients.find(x=>x.id===showing), o={c:{}};for(const k of ids){
-  const d=num($('[data-need="'+k+'"]'),12e11),target=k==='mascarpone'?null:num($('[data-target="'+k+'"]'));
-  const z={};if(d!==null)z.d=monthlyDemand(c,k,d/12);if(target!==null)z.growth=target;if(Object.keys(z).length)o.c[k]=z;
+  const d=num($('[data-need="'+k+'"]'),12e11),target=k==='mascarpone'?null:num($('[data-target="'+k+'"]'),24e11);
+  const z={};if(d!==null)z.d=monthlyDemand(c,k,d/12);if(target!==null){
+   const previous=S.ov[c.id]?.c?.[k]??{};
+   if(!own(previous,'annualPlan')&&manualGrowth(previous,c.b[k]??0)!=null&&target===Number($('[data-target="'+k+'"]').dataset.original)){
+    if(own(previous,'growth'))z.growth=previous.growth;
+    else z.target=previous.target;
+   }else z.annualPlan=target;
+  }if(Object.keys(z).length)o.c[k]=z;
  }
  if($('#clientMonth')?.value)o.m=Number($('#clientMonth').value);
  if($('#clientWin')){const w=num($('#clientWin'),100);if(w!==null)o.win=w;}
@@ -481,7 +506,7 @@ function saveLink(){
  if(to){if(S.ov[from]||S.alloc[from])throw Error('В исходной строке есть личные настройки или распределение моцареллы. Перенесите их в карточку завода перед объединением.');S.links[from]=to;}else delete S.links[from];done();}
 function help(){
  const unresolved=seed.clients.filter(c=>c.type==='sales'&&!own(S.links,c.id)).length;
- dialog('Методика','Как считается план','<div class="helpgrid"><div><h3>Потребность клиента</h3><p>Лист B2B, строки 2–729. P — сливочно-творожные сыры и маскарпоне, Q — моцарелла. Потребность взята в т/мес. Годовая потребность равна 12 средним месяцам.</p></div><div><h3>Продажи УМК</h3><p>«Продажи по группам»: объём в килограммах из столбца C, группа продуктов из столбца D. Для расчёта объём переведён в тонны. Подтверждённые отгрузки маскарпоне учтены в отдельной категории. По ней показаны факт и прогноз 2026, а план 2027 равен прогнозу 2026 года. Среднемесячная база — объём за девять месяцев ÷ 9, включая месяцы без отгрузок.</p></div></div><h3>От базы до плана</h3><p>Каждый месяц начинается с базы. Органика меняет объём действующих поставок в пределах известной потребности. Если указанная потребность ниже прогноза продаж за 2026 год, расчёт использует прогноз как минимальную потребность. Если спрос неизвестен, для роста задайте его в карточке.</p><p>Каждая пара «клиент × категория» относится к одному рычагу: развитие действующей поставки, ввод категории у действующего клиента или привлечение нового. Целевой месяц = потребность × целевая доля. Общая цель повышает объём только при превышении базы с органикой. </p><p>Для новых клиентов модель учитывает вероятность сделки. Ручной прирост задаётся к прогнозу 2026 уже с учётом ожиданий менеджера. Если указан ручной прирост, включая ноль, для этой категории действуют только база и введённый прирост. При пустом поле прирост рассчитывается по сценарию. Для новых клиентов и новых категорий в январе применяется 1/12 выбранного прироста, в феврале 2/12, в декабре 12/12. План года — сумма 12 месяцев. Сценарии — редактируемые допущения.</p><h3>Работа с отбором</h3><p>Все итоги и выгрузки относятся к выбранным категориям и фильтрам. Если включить ограничение рычагов отбором, за его пределами действует база с личными целями. План всего портфеля показан внизу страницы.</p><h3>Сверка данных</h3><p>Названия сопоставлены по написанию и уточнениям о площадке. '+unresolved+' строк отчёта продаж учитываются отдельно от рейтинга. Для них потребность остаётся неизвестной до ввода или привязки. На листе B2B есть 7 строк, где P + Q превышает O. Объёмы P и Q в них доступны для проверки в карточке.</p><p>Моцарелла выделена в исходном файле по клиентам.</p><p>Доля = план с известной клиентской привязкой ÷ учтённая потребность. Доля может превышать 100%, если потребность занижена или неизвестна. Остаток для каждой пары клиент–категория считается отдельно и ограничен снизу нулём.</p><div class="actions">'+btn('allocation','Распределить моцареллу')+btn('links','Сопоставить контрагентов')+'</div>');}
+ dialog('Методика','Как считается план','<div class="helpgrid"><div><h3>Потребность клиента</h3><p>Лист B2B, строки 2–729. P — сливочно-творожные сыры и маскарпоне, Q — моцарелла. Потребность взята в т/мес. Годовая потребность равна 12 средним месяцам.</p></div><div><h3>Продажи УМК</h3><p>«Продажи по группам»: объём в килограммах из столбца C, группа продуктов из столбца D. Для расчёта объём переведён в тонны. Подтверждённые отгрузки маскарпоне учтены в отдельной категории. По ней показаны факт и прогноз 2026, а план 2027 равен прогнозу 2026 года. Среднемесячная база — объём за девять месяцев ÷ 9, включая месяцы без отгрузок.</p></div></div><h3>От базы до плана</h3><p>Каждый месяц начинается с базы. Органика меняет объём действующих поставок в пределах известной потребности. Если указанная потребность ниже прогноза продаж за 2026 год, расчёт использует прогноз как минимальную потребность. Если спрос неизвестен, для роста задайте его в карточке.</p><p>Каждая пара «клиент × категория» относится к одному рычагу: развитие действующей поставки, ввод категории у действующего клиента или привлечение нового. Целевой месяц = потребность × целевая доля. Общая цель повышает объём только при превышении базы с органикой. </p><p>Для новых клиентов модель учитывает вероятность сделки. Ручной план задаёт объём на весь 2027 год. При пустом поле объём рассчитывается по сценарию. Для новых клиентов и категорий месячные объёмы растут равномерно с января по декабрь. План года — сумма 12 месяцев. Сценарии — редактируемые допущения.</p><h3>Работа с отбором</h3><p>Все итоги и выгрузки относятся к выбранным категориям и фильтрам. Если включить ограничение рычагов отбором, за его пределами действует база с личными целями. План всего портфеля показан внизу страницы.</p><h3>Сверка данных</h3><p>Названия сопоставлены по написанию и уточнениям о площадке. '+unresolved+' строк отчёта продаж учитываются отдельно от рейтинга. Для них потребность остаётся неизвестной до ввода или привязки. На листе B2B есть 7 строк, где P + Q превышает O. Объёмы P и Q в них доступны для проверки в карточке.</p><p>Моцарелла выделена в исходном файле по клиентам.</p><p>Доля = план с известной клиентской привязкой ÷ учтённая потребность. Доля может превышать 100%, если потребность занижена или неизвестна. Остаток для каждой пары клиент–категория считается отдельно и ограничен снизу нулём.</p><div class="actions">'+btn('allocation','Распределить моцареллу')+btn('links','Сопоставить контрагентов')+'</div>');}
 function files(){dialog('Файлы','Данные и настройки','<div class="menuitems">'+btn('xlsx','Скачать 7 таблиц · Excel (.xlsx)','primary')+btn('summaryXlsx','Сводный план · Excel (.xlsx)&nbsp; <span aria-hidden="true">↓</span>','primary')+btn('csv','Скачать клиентский план · CSV')+btn('json','Скачать настройки сценария · JSON')+btn('import','Загрузить настройки сценария · JSON')+'</div><p class="subtle" style="margin-top:12px">В CSV — выбранные категории по клиентам из отбора, помесячный план и годовой итог в т. JSON переносит настройки, своих клиентов и распределение отгрузок между копиями этой модели.</p><hr class="mutedline"><div class="actions">'+btn('links','Сопоставить контрагентов','tiny')+btn('reset','Сбросить модель','tiny')+'</div>','',true);}
 function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
 function exportCsv(){
