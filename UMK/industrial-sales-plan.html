@@ -481,7 +481,7 @@ function savePlanHtml(){
  }
  page.querySelector('#dialog').removeAttribute('open');
  page.querySelector('#toast').setAttribute('hidden','');
- download('План продаж индустриального канала.html','<!doctype html>\n'+page.outerHTML,'text/html;charset=utf-8');
+ download('industrial-sales-plan.html','<!doctype html>\n'+page.outerHTML,'text/html;charset=utf-8');
  toast('HTML с текущим планом скачан');
 }
 function exportCsv(){
