@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- При каждом изменении HTML увеличивайте версию редакции на 0.01 в имени файла, заголовке вкладки и шапке. -->
-<title>План прямых продаж сетевой HoReCa · 2027 · v0.30</title>
+<title>План прямых продаж сетевой HoReCa · 2027 · v0.31</title>
 <style>
 :root{--forest:#163881;--pine:#2a4fa0;--mint:#eef2f8;--lime:#a5f018;--ink:#181818;--muted:#596271;--line:#d2dcee;--paper:#fff;--bg:#ffffff;--soft:#eef2f8;--accent:#2a4fa0;--warm:#8b9cc0;--red:#ad483a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Inter","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit}button,select,input[type=checkbox],input[type=range]{cursor:pointer}button{color:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #4278d1;outline-offset:3px}button{border:1px solid var(--line);background:white;padding:8px 12px;border-radius:7px;font-weight:550}button:hover{border-color:#8b9cc0;background:#eef2f8}.topbar{background:var(--forest);color:white}.topinner,.page{max-width:1570px;margin:auto}.topinner{padding:12px 3%;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand,.inline,.actions,.split,.seg,.tags,.toolrow,.tabs{display:flex;align-items:center;gap:9px}.brand{font-size:15px;font-weight:650;letter-spacing:.015em}.brand b{display:grid;place-items:center;background:var(--lime);color:var(--forest);width:32px;height:32px;border-radius:8px}.brand small{border-left:1px solid #cdd6e6;padding-left:12px;margin-left:3px;font-size:13px;font-weight:400;color:#606978}.icon{width:18px;height:18px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.brand b .icon{width:23px;height:23px}.topbar button{border-color:#b7c6e0;background:transparent;color:#ffffff}.topbar button:hover{background:#2a4fa0}.page{padding:25px 3% 40px}.headline{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:21px}.eyebrow{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase}.headline h1{font-size:clamp(32px,3.2vw,48px);letter-spacing:-.055em;line-height:1.08;margin:5px 0 7px}.headline p,.sectionhead p,.desc{margin:0;color:var(--muted);font-size:13px}.actions{flex-wrap:wrap}.primary{background:var(--forest);color:white;border-color:var(--forest)}.primary:hover{background:var(--pine);border-color:var(--pine)}.withicon{display:inline-flex;align-items:center;justify-content:center;gap:7px}.withicon .icon{width:16px;height:16px}.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}.kpi{border:1px solid var(--line);border-radius:12px;background:white;padding:16px 19px;min-width:0}.kpi.feature{background:var(--forest);color:white;border-color:var(--forest)}.kpi .label{font-size:13px;font-weight:550}.kpi .number{display:block;font-size:clamp(23px,2.25vw,37px);letter-spacing:-.045em;line-height:1.2;margin:8px 0 4px;font-weight:650}.kpi small{font-size:12px;color:var(--muted)}.kpi.feature small{color:var(--mint)}.kpi.feature .number{color:var(--lime)}
@@ -72,7 +72,7 @@ dialog:has(.client-card){width:1320px;max-width:calc(100vw - 24px)}
 <body>
 <header class="topbar"><div class="topinner"><div class="brand"><b aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 18V9l6-4v7l6-4v5l6-4v9zM7 18v-2m5 2v-2m5 2v-2"/></svg></b>УМК <small>Коммерческое планирование</small></div><button data-action="help">Как считается план</button></div></header>
 <main class="page">
-<div class="headline"><div><div class="eyebrow">Сетевое общественное питание · 2027 · Версия <span id="fileVersion">0.30</span></div><h1>План прямых продаж сетевой HoReCa</h1><p>12 групп продукции</p></div><div class="actions"><button data-action="add">＋ Добавить клиента</button><button class="primary" data-action="xlsx">Скачать Excel&nbsp; ↓</button><button class="primary" data-action="summaryXlsx">Сводный план&nbsp; ↓</button><button class="primary" data-action="saveShared" hidden>Сохранить общий план</button></div></div>
+<div class="headline"><div><div class="eyebrow">Сетевое общественное питание · 2027 · Версия <span id="fileVersion">0.31</span></div><h1>План прямых продаж сетевой HoReCa</h1><p>12 групп продукции</p></div><div class="actions"><button data-action="add">＋ Добавить клиента</button><button class="primary" data-action="xlsx">Скачать Excel&nbsp; ↓</button><button class="primary" data-action="summaryXlsx">Сводный план&nbsp; ↓</button></div></div>
 <div id="kpis" class="kpis"></div>
 <div class="scenario panel"><div class="inline"><b>Сценарий</b><div class="seg" id="presets"></div></div><div class="inline"><span class="subtle">Годовой и помесячный план</span>
 <span class="chip">т</span></div></div>
@@ -268,7 +268,7 @@ function district(region){
 }
 const sharedMode=location.hostname==='alexkes.github.io'&&location.pathname.startsWith('/UMK/');
 const sharedEndpoint='https://api.github.com/repos/AlexKes/UMK/contents/horeca-sales-plan.json';
-let sharedSha=null,sharedBusy=false,sharedSnapshot=null;
+let sharedBusy=false,sharedSnapshot=null;
 const scenarioKey='umk.foodservice.named.2027.1';
 let scenarios=new Map();
 try{if(!sharedMode)scenarios=new Map(JSON.parse(localStorage.getItem(scenarioKey)||'[]'));}catch{}
@@ -434,9 +434,8 @@ function manualClient(id,n,region,market,active,outlets=null,activeOutlets=null)
 function persist(){if(sharedMode){storageInfo();return;}try{localStorage.setItem(storeKey,JSON.stringify(S));storageOK=true;}catch(e){storageOK=false;}storageInfo();}
 function storageInfo(){
  if(sharedMode){
-  const message=sharedBusy?'Обмен с GitHub…':sharedSha===null?'Общий план не загружен. Обновите страницу.':snapshotShared()===sharedSnapshot?'Открыт общий план из GitHub':'Изменения ещё не сохранены в общий план';
+  const message=sharedBusy?'Обмен с GitHub…':sharedSnapshot===null?'Общий план не загружен. Обновите страницу.':snapshotShared()===sharedSnapshot?'Открыт общий план из GitHub':'Изменения действуют до обновления страницы';
   $('#storeState').textContent=message;
-  const saveButton=$('[data-action="saveShared"]');saveButton.hidden=false;saveButton.disabled=sharedBusy||sharedSha===null;
   return;
  }
  $('#storeState').textContent=storageOK?'Настройки сохраняются в этом браузере':'Для сохранения скачайте сценарий в JSON';}
@@ -866,7 +865,7 @@ document.addEventListener('click',e=>{
  if(d.sort){sort={key:d.sort,asc:sort.key===d.sort?!sort.asc:d.sort==='name'};page=0;renderResult();return;}
  if(d.page){page+=Number(d.page);renderResult();return;}if(d.client){clientDialog(d.client);return;}if(d.assort){assortDialog();return;}
 
- const actions={saveShared:sharedDialog,commitShared,catTargets,saveCats,saveNamed:nameDialog,storeNamed,close:()=>$('#dialog').close(),help,files,add:addDialog,create:addClient,products:marketDialog,assort:assortDialog,saveAssort,saveProducts,saveClient,
+ const actions={catTargets,saveCats,saveNamed:nameDialog,storeNamed,close:()=>$('#dialog').close(),help,files,add:addDialog,create:addClient,products:marketDialog,assort:assortDialog,saveAssort,saveProducts,saveClient,
  clearFilters:()=>{S.filter=initial().filter;S.selected=[...ids];page=0;changed();},xlsx:()=>exportExcel(false),summaryXlsx:()=>exportExcel(true),csv:exportCsv,json:()=>download('Сценарий_B2B_2027.json',JSON.stringify(S,null,2),'application/json'),
  import:()=>{$('#importFile').value='';$('#importFile').click();},applyImport:()=>{if(!pendingImport)return;S=pendingImport;pendingImport=null;done();toast('Сценарий загружен');},
  };
@@ -934,38 +933,9 @@ async function loadShared(){
   scenarios=nextScenarios;
   try{S=data.plan===null?initial():validate(data.plan);}
   catch(error){scenarios=previousScenarios;throw error;}
-  sharedSha=file.sha;sharedSnapshot=snapshotShared();render();
+  sharedSnapshot=snapshotShared();render();
  }catch(error){toast(error.message);}
  finally{sharedBusy=false;storageInfo();}
-}
-function sharedDialog(){
- if(sharedBusy||sharedSha===null)return;
- dialog('GitHub','Сохранить общий план','<p>Введите личный токен GitHub с правом Contents: Read and write для AlexKes/UMK. Токен используется только для этой записи. План и сценарии будут доступны в публичном репозитории.</p>'+field('Токен GitHub','<input id="githubToken" type="password" autocomplete="off" spellcheck="false">'),cancelSave('commitShared'),true);
-}
-async function commitShared(){
- if(sharedBusy||sharedSha===null)return;
- const input=$('#githubToken'),token=input.value.trim();
- if(!token){$('#derr').textContent='Введите токен GitHub.';return;}
- input.value='';
- const snapshot=snapshotShared();
- const bytes=new TextEncoder().encode(snapshot);
- let binary='';
- for(const byte of bytes)binary+=String.fromCharCode(byte);
- const save=$('[data-action="commitShared"]');
- save.disabled=true;sharedBusy=true;storageInfo();
- try{
-  const response=await fetch(sharedEndpoint,{
-   method:'PUT', headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'Content-Type':'application/json'},
-   body:JSON.stringify({message:'Update shared HoReCa sales plan',content:btoa(binary),sha:sharedSha,branch:'main'})
-  });
-  if(response.status===409||response.status===422)throw Error('Общий план мог измениться. Скачайте свои настройки в JSON и откройте актуальный план в другой вкладке перед повторным внесением правок.');
-  if(!response.ok)throw Error('GitHub отклонил запись ('+response.status+'). Проверьте права токена на репозиторий.');
-  const result=await response.json();
-  sharedSha=result.content.sha;sharedSnapshot=snapshot;$('#dialog').close();toast('Общий план сохранён в GitHub');
- }catch(error){
-  const message=$('#derr');if($('#dialog').open&&message)message.textContent=error.message;else toast(error.message);
- }
- finally{save.disabled=false;sharedBusy=false;storageInfo();}
 }
 if(!sharedMode){
  try{const saved=localStorage.getItem(storeKey);if(saved)S=validate(JSON.parse(saved));}catch(e){storageOK=false;}
