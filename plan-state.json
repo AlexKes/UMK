@@ -1,0 +1,60 @@
+{
+  "revision": 1796103464939,
+  "updatedAt": "2026-12-01T05:37:44.939Z",
+  "updatedBy": "Александр",
+  "comment": "тест",
+  "state": {
+    "version": 8,
+    "alloc": {},
+    "links": {},
+    "preset": "Свой",
+    "organic": 0,
+    "core": 0,
+    "cross": 0,
+    "fresh": 0,
+    "win": 100,
+    "cm": 1,
+    "fm": 1,
+    "on": {
+      "organic": true,
+      "core": true,
+      "cross": true,
+      "fresh": true
+    },
+    "selected": [
+      "mix",
+      "mascarpone",
+      "mozz",
+      "dry",
+      "curd",
+      "curdProduct",
+      "pastryCurd",
+      "yogurt",
+      "butter",
+      "sourCream",
+      "cheeseFlavour",
+      "other"
+    ],
+    "marketGoals": {},
+    "marketAnnual": {},
+    "ov": {
+      "r98": {
+        "c": {
+          "mix": {
+            "annualPlan": 24
+          }
+        }
+      }
+    },
+    "added": [],
+    "filter": {
+      "market": [],
+      "region": [],
+      "type": [],
+      "relation": []
+    },
+    "scope": false,
+    "unit": "т"
+  },
+  "scenarios": []
+}
