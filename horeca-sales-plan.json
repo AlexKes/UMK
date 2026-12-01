@@ -1,4 +1,65 @@
 {
-  "plan": null,
+  "revision": 1796115667420,
+  "updatedAt": "2026-12-01T09:01:07.420Z",
+  "updatedBy": "Александр",
+  "comment": "тест",
+  "plan": {
+    "version": 3,
+    "assortment": 12,
+    "dataset": "Foodservice-2027",
+    "points": null,
+    "depth": null,
+    "startShare": 0,
+    "catGoals": {},
+    "preset": "Свой",
+    "organic": 0,
+    "core": 0,
+    "cross": 0,
+    "fresh": 0,
+    "win": 100,
+    "cm": 1,
+    "fm": 1,
+    "on": {
+      "organic": true,
+      "core": true,
+      "cross": true,
+      "fresh": true
+    },
+    "selected": [
+      "mix",
+      "mascarpone",
+      "mozz",
+      "dry",
+      "curd",
+      "pancake",
+      "pastry",
+      "yogurt",
+      "butter",
+      "sour",
+      "flavoured",
+      "other"
+    ],
+    "marketGoals": {},
+    "marketAnnual": {},
+    "ov": {
+      "f231": {
+        "c": {
+          "mozz": {
+            "points": 0,
+            "depth": 0
+          }
+        }
+      }
+    },
+    "added": [],
+    "filter": {
+      "market": [],
+      "region": [],
+      "type": [],
+      "relation": []
+    },
+    "scope": false,
+    "unit": "т"
+  },
   "scenarios": []
 }
