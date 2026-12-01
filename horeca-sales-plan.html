@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- При каждом изменении HTML увеличивайте версию редакции на 0.01 в имени файла, заголовке вкладки и шапке. -->
-<title>План прямых продаж сетевой HoReCa · 2027 · v0.38</title>
+<title>План прямых продаж сетевой HoReCa · 2027 · v0.39</title>
 <style>
 :root{--forest:#163881;--pine:#2a4fa0;--mint:#eef2f8;--lime:#a5f018;--ink:#181818;--muted:#596271;--line:#d2dcee;--paper:#fff;--bg:#ffffff;--soft:#eef2f8;--accent:#2a4fa0;--warm:#8b9cc0;--red:#ad483a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Inter","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit}button,select,input[type=checkbox],input[type=range]{cursor:pointer}button{color:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #4278d1;outline-offset:3px}button{border:1px solid var(--line);background:white;padding:8px 12px;border-radius:7px;font-weight:550}button:hover{border-color:#8b9cc0;background:#eef2f8}.topbar{background:var(--forest);color:white}.topinner,.page{max-width:1570px;margin:auto}.topinner{padding:12px 3%;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand,.inline,.actions,.split,.seg,.tags,.toolrow,.tabs{display:flex;align-items:center;gap:9px}.brand{font-size:15px;font-weight:650;letter-spacing:.015em}.brand b{display:grid;place-items:center;background:var(--lime);color:var(--forest);width:32px;height:32px;border-radius:8px}.brand small{border-left:1px solid #cdd6e6;padding-left:12px;margin-left:3px;font-size:13px;font-weight:400;color:#606978}.icon{width:18px;height:18px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.brand b .icon{width:23px;height:23px}.topbar button{border-color:#b7c6e0;background:transparent;color:#ffffff}.topbar button:hover{background:#2a4fa0}.page{padding:25px 3% 40px}.headline{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:21px}.eyebrow{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase}.headline h1{font-size:clamp(32px,3.2vw,48px);letter-spacing:-.055em;line-height:1.08;margin:5px 0 7px}.headline p,.sectionhead p,.desc{margin:0;color:var(--muted);font-size:13px}.actions{flex-wrap:wrap}.primary{background:var(--forest);color:white;border-color:var(--forest)}.primary:hover{background:var(--pine);border-color:var(--pine)}.withicon{display:inline-flex;align-items:center;justify-content:center;gap:7px}.withicon .icon{width:16px;height:16px}.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}.kpi{border:1px solid var(--line);border-radius:12px;background:white;padding:16px 19px;min-width:0}.kpi.feature{background:var(--forest);color:white;border-color:var(--forest)}.kpi .label{font-size:13px;font-weight:550}.kpi .number{display:block;font-size:clamp(23px,2.25vw,37px);letter-spacing:-.045em;line-height:1.2;margin:8px 0 4px;font-weight:650}.kpi small{font-size:12px;color:var(--muted)}.kpi.feature small{color:var(--mint)}.kpi.feature .number{color:var(--lime)}
@@ -72,7 +72,7 @@ dialog:has(.client-card){width:1320px;max-width:calc(100vw - 24px)}
 <body>
 <header class="topbar"><div class="topinner"><div class="brand"><b aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 18V9l6-4v7l6-4v5l6-4v9zM7 18v-2m5 2v-2m5 2v-2"/></svg></b>УМК <small>Коммерческое планирование</small></div><button data-action="help">Как считается план</button></div></header>
 <main class="page">
-<div class="headline"><div><div class="eyebrow">Сетевое общественное питание · 2027 · Версия <span id="fileVersion">0.38</span></div><h1>План прямых продаж сетевой HoReCa</h1><p>12 групп продукции</p></div><div class="actions"><button data-action="add">＋ Добавить клиента</button><button data-action="publish">Сохранить для всех</button><button class="primary" data-action="xlsx">Скачать Excel&nbsp; ↓</button><button class="primary" data-action="summaryXlsx">Сводный план&nbsp; ↓</button></div></div>
+<div class="headline"><div><div class="eyebrow">Сетевое общественное питание · 2027 · Версия <span id="fileVersion">0.39</span></div><h1>План прямых продаж сетевой HoReCa</h1><p>12 групп продукции</p></div><div class="actions"><button data-action="add">＋ Добавить клиента</button><button data-action="publish">Сохранить для всех</button><button class="primary" data-action="xlsx">Скачать Excel&nbsp; ↓</button><button class="primary" data-action="summaryXlsx">Сводный план&nbsp; ↓</button></div></div>
 <div id="kpis" class="kpis"></div>
 <div class="scenario panel"><div class="inline"><b>Сценарий</b><div class="seg" id="presets"></div></div><div class="inline"><span class="subtle">Годовой и помесячный план</span>
 <span class="chip">т</span></div></div>
@@ -910,13 +910,11 @@ $('#importFile').addEventListener('change',async e=>{const f=e.target.files[0];i
 }catch(err){dialog('Импорт','Не удалось прочитать сценарий','<p>'+esc(err.message)+'</p>','',true);}});
 $('#railhead').addEventListener('click',()=>$('#rail').classList.toggle('mobilefold'));
 let pendingSharedPlan=null;
-const GH_DEFAULTS={owner:'AlexKes',repo:'UMK',path:'horeca-sales-plan.json'};
-const ghCfgKey='umk.horeca.gh.cfg.2027', ghTokenKey='umk.b2b.gh.token.2027', sharedMetaKey='umk.horeca.shared.meta.2027';
+const GH_PLAN={owner:'AlexKes',repo:'UMK',path:'horeca-sales-plan.json'};
+const GH_PLAN_URL='https://api.github.com/repos/'+GH_PLAN.owner+'/'+GH_PLAN.repo+'/contents/'+GH_PLAN.path;
+const ghProfileKey='umk.horeca.gh.cfg.2027', ghTokenKey='umk.b2b.gh.token.2027', sharedMetaKey='umk.horeca.shared.meta.2027';
 let sharedMeta=null;
 try{sharedMeta=JSON.parse(localStorage.getItem(sharedMetaKey)||'null');}catch{sharedMeta=null;}
-function getGhCfg(){
- try{return {...GH_DEFAULTS,...JSON.parse(localStorage.getItem(ghCfgKey)||'{}')};}catch{return {...GH_DEFAULTS};}
-}
 function fmtDateTime(iso){
  try{return new Date(iso).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}catch{return String(iso||'');}
 }
@@ -981,9 +979,8 @@ function applyPendingSharedPlan(){
 }
 async function loadSharedPlanOnBoot(){
  if(!/^https?:$/.test(location.protocol))return;
- const cfg=getGhCfg();
  try{
-  const res=await fetch('./'+cfg.path+'?t='+Date.now(),{cache:'no-store'});
+  const res=await fetch('./'+GH_PLAN.path+'?t='+Date.now(),{cache:'no-store'});
   if(!res.ok)return;
   const payload=await res.json();
   if(!isObj(payload)||(!own(payload,'plan')&&!own(payload,'state')))return;
@@ -1001,23 +998,18 @@ async function loadSharedPlanOnBoot(){
  }catch{}
 }
 function publishDialog(){
- const cfg=getGhCfg();
- let savedToken='';
+ let savedToken='', savedAuthor='';
  try{savedToken=localStorage.getItem(ghTokenKey)||'';}catch{}
+ try{savedAuthor=JSON.parse(localStorage.getItem(ghProfileKey)||'null')?.author||'';}catch{}
  const status=sharedMeta?.updatedAt
   ?'Последняя публикация: <b>'+esc(fmtDateTime(sharedMeta.updatedAt))+'</b>'+(sharedMeta.updatedBy?' · '+esc(sharedMeta.updatedBy):'')+(sharedMeta.comment?' · «'+esc(sharedMeta.comment)+'»':'')
   :sharedMeta?.revision?'Загружена общая версия плана из GitHub.'
   :'Общий файл ещё не загружался или не публиковался.';
  const body='<div class="note">'+status+(hasUnsavedSharedChanges()?'<br><b>Есть неопубликованные изменения.</b>':'<br>Все изменения совпадают с последней сохранённой версией.')+'</div>'+
-  '<p style="margin-top:10px">Сохраняет все цели по сетям, добавленных клиентов, рычаги, цели по категориям/специализациям и сохранённые сценарии в файл <code>'+esc(cfg.path)+'</code> репозитория GitHub. Личные фильтры просмотра не перезаписываются.</p>'+
-  '<div class="formgrid">'+field('Ваше имя (для истории)','<input id="ghAuthor" maxlength="80" value="'+esc(cfg.author||'')+'" placeholder="Например, Алексей">')+field('Комментарий к правкам','<input id="ghComment" maxlength="140" placeholder="Например, Уточнены цели по HoReCa">')+'</div>'+
+  '<p style="margin-top:10px">Сохраняет все цели по сетям, добавленных клиентов, рычаги, цели по категориям/специализациям и сохранённые сценарии в файл <code>'+esc(GH_PLAN.path)+'</code> репозитория GitHub. Личные фильтры просмотра не перезаписываются.</p>'+
+  '<div class="formgrid">'+field('Ваше имя (для истории)','<input id="ghAuthor" maxlength="80" value="'+esc(savedAuthor)+'" placeholder="Например, Алексей">')+field('Комментарий к правкам','<input id="ghComment" maxlength="140" placeholder="Например, Уточнены цели по HoReCa">')+'</div>'+
   '<div class="formgrid">'+field('GitHub Personal Access Token','<input id="ghToken" type="password" autocomplete="off" value="'+esc(savedToken)+'" placeholder="github_pat_... или ghp_...">')+'</div>'+
   '<div class="inline" style="justify-content:space-between;flex-wrap:wrap"><label class="checklabel"><input type="checkbox" id="ghRemember" '+(savedToken?'checked':'')+'>Запомнить токен в этом браузере</label>'+(savedToken?btn('forgetToken','Удалить сохранённый токен','bare'):'')+'</div>'+
-  '<details class="carddetails"><summary>Настройки репозитория GitHub</summary><div class="formgrid">'+
-  field('Владелец (Owner)','<input id="ghOwner" value="'+esc(cfg.owner)+'">')+
-  field('Репозиторий (Repo)','<input id="ghRepo" value="'+esc(cfg.repo)+'">')+
-  field('Файл данных','<input id="ghPath" value="'+esc(cfg.path)+'">')+
-  '</div></details>'+
   '<p class="subtle">После публикации GitHub Pages обновит файл для всех пользователей примерно через 30–60 секунд.</p>';
  const foot=btn('pullShared','Загрузить актуальный с GitHub')+btn('close','Отмена')+btn('forcePublish','Перезаписать поверх','tiny')+btn('doPublish','Опубликовать для всех','primary');
  dialog('Синхронизация · GitHub','Сохранить план для всех',body,foot,true);
@@ -1034,26 +1026,20 @@ async function pullFromGitHub(){
  const pullBtn=$('[data-action="pullShared"]');
  if(pullBtn)pullBtn.disabled=true;
  try{
-  const cfg={
-   owner:($('#ghOwner')?.value||getGhCfg().owner).trim(),
-   repo:($('#ghRepo')?.value||getGhCfg().repo).trim(),
-   path:($('#ghPath')?.value||getGhCfg().path).trim()
-  };
   let token=$('#ghToken')?.value.trim()||'';
   if(!token){try{token=localStorage.getItem(ghTokenKey)||'';}catch{}}
   let payload=null;
   if(token){
-   const url='https://api.github.com/repos/'+encodeURIComponent(cfg.owner)+'/'+encodeURIComponent(cfg.repo)+'/contents/'+cfg.path.split('/').map(encodeURIComponent).join('/');
-   const res=await fetch(url,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},cache:'no-store'});
-   if(res.status===404)throw Error('Файл '+cfg.path+' ещё не создан в репозитории. Опубликуйте план первым.');
+   const res=await fetch(GH_PLAN_URL,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},cache:'no-store'});
+   if(res.status===404)throw Error('Файл '+GH_PLAN.path+' ещё не создан в репозитории. Опубликуйте план первым.');
    if(res.status===401)throw Error('Неверный или истёкший GitHub Token.');
    if(!res.ok)throw Error('Не удалось прочитать файл из GitHub (код '+res.status+').');
    const data=await res.json();
    payload=JSON.parse(base64ToUtf8(data.content));
   }else{
-   const res=await fetch('./'+cfg.path+'?t='+Date.now(),{cache:'no-store'});
-   if(res.status===404)throw Error('Файл '+cfg.path+' ещё не опубликован.');
-   if(!res.ok)throw Error('Не удалось загрузить файл '+cfg.path+' (код '+res.status+').');
+   const res=await fetch('./'+GH_PLAN.path+'?t='+Date.now(),{cache:'no-store'});
+   if(res.status===404)throw Error('Файл '+GH_PLAN.path+' ещё не опубликован.');
+   if(!res.ok)throw Error('Не удалось загрузить файл '+GH_PLAN.path+' (код '+res.status+').');
    payload=await res.json();
   }
   applySharedPayload(payload,true);
@@ -1068,19 +1054,17 @@ async function publishToGitHub(force=false){
  const pubBtn=$('[data-action="doPublish"]'), forceBtn=$('[data-action="forcePublish"]');
  if(pubBtn)pubBtn.disabled=true;if(forceBtn)forceBtn.disabled=true;
  try{
-  const owner=($('#ghOwner')?.value||'').trim(), repo=($('#ghRepo')?.value||'').trim(), path=($('#ghPath')?.value||'').trim();
+  const {owner,repo}=GH_PLAN;
   const author=($('#ghAuthor')?.value||'').trim(), comment=($('#ghComment')?.value||'').trim();
   const token=($('#ghToken')?.value||'').trim(), remember=$('#ghRemember')?.checked;
-  if(!owner||!repo||!path)throw Error('Укажите владельца, репозиторий и имя файла в настройках.');
   if(!token)throw Error('Введите GitHub Personal Access Token.');
   try{
-   localStorage.setItem(ghCfgKey,JSON.stringify({owner,repo,path,author}));
+   localStorage.setItem(ghProfileKey,JSON.stringify({author}));
    if(remember)localStorage.setItem(ghTokenKey,token);else localStorage.removeItem(ghTokenKey);
   }catch{}
-  const url='https://api.github.com/repos/'+encodeURIComponent(owner)+'/'+encodeURIComponent(repo)+'/contents/'+path.split('/').map(encodeURIComponent).join('/');
   const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
   let sha=null;
-  const getRes=await fetch(url,{headers,cache:'no-store'});
+  const getRes=await fetch(GH_PLAN_URL,{headers,cache:'no-store'});
   if(getRes.status===200){
    const remoteMeta=await getRes.json();
    sha=remoteMeta.sha;
@@ -1112,7 +1096,7 @@ async function publishToGitHub(force=false){
    content:utf8ToBase64(JSON.stringify(payload,null,2))
   };
   if(sha)body.sha=sha;
-  const putRes=await fetch(url,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const putRes=await fetch(GH_PLAN_URL,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(putRes.status===401)throw Error('Неверный или истёкший GitHub Personal Access Token.');
   if(putRes.status===403)throw Error('У токена нет прав на запись (нужно Contents: Read and write для '+owner+'/'+repo+').');
   if(putRes.status===409)throw Error('Конфликт версий: файл изменился в момент сохранения. Повторите попытку.');
