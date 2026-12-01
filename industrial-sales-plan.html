@@ -830,17 +830,18 @@ loadSharedPlanOnBoot();
 
 function excelTable(key){
  if(key==='detail'){
-  const header=['Клиент','Категория продуктов','Регион','ФО','Специализация клиента','Признак действующий или новый','Источник данных прогноза','Факт 9 месяцев 2026, т','Прогноз 2026, т','Потребность, т/год','План 2027, т'];
+  const header=['Клиент','Категория продуктов','Регион','ФО','Специализация клиента','Признак действующий или новый','Прогноз продаж 2026, т','Потребность, т','План продаж 2027, т','АКБ','ОКБ','Плановое АКБ 2027'];
   const rows=[];
   const order=view==='clients'?sort:{key:'plan',asc:false};
   for(const {c,productPlan} of reportRows('clients',order)){
    const status=isActive(c)?'Действующий':'Новый';
    for(const k of S.selected){
     if(!own(productPlan,k))continue;
-    const monthlyBase=c.b[k]??0,demand=monthlyDemand(c,k);
+    const monthlyBase=c.b[k]??0,demand=monthlyDemand(c,k),plan=productPlan[k];
+    const hasClient=c.type!=='pool';
     rows.push([c.n,categories[k],c.region,district(c.region),c.market,status,
-     sources[source(c,k)]??'Нет данных',monthlyBase*seed.period,monthlyBase*12,
-     demand==null?null:demand*12,productPlan[k]]);
+     monthlyBase*12,demand==null?null:demand*12,plan,
+     Number(hasClient&&monthlyBase>0),Number(hasClient&&demand>0),Number(hasClient&&plan>0)]);
    }
   }
   return {header,rows};
@@ -892,7 +893,7 @@ function sheetXml(key){
    if(v==null)return '';
    const ref=col(j)+(i+1);
    if(typeof v==='number'){
-    const style=(header[j]==='АКБ'||header[j]==='ОКБ')&&i<=rows.length?0:header[j]==='Доля, %'&&i<=rows.length?3:2;
+    const style=['АКБ','ОКБ','Плановое АКБ 2027'].includes(header[j])&&i<=rows.length?0:header[j]==='Доля, %'&&i<=rows.length?3:2;
     return '<c r="'+ref+'" s="'+style+'"><v>'+v+'</v></c>';
    }
    return '<c r="'+ref+'" s="'+(heading?1:v==='Действующий'?5:v==='Новый'?6:j===0?4:0)+'" t="inlineStr"><is><t xml:space="preserve">'+xmlText(v)+'</t></is></c>';
