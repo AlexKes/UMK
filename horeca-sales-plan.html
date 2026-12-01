@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- При каждом изменении HTML увеличивайте версию редакции на 0.01 в имени файла, заголовке вкладки и шапке. -->
-<title>План прямых продаж сетевой HoReCa · 2027 · v0.24</title>
+<title>План прямых продаж сетевой HoReCa · 2027 · v0.29</title>
 <style>
 :root{--forest:#163881;--pine:#2a4fa0;--mint:#eef2f8;--lime:#a5f018;--ink:#181818;--muted:#596271;--line:#d2dcee;--paper:#fff;--bg:#ffffff;--soft:#eef2f8;--accent:#2a4fa0;--warm:#8b9cc0;--red:#ad483a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Inter","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit}button,select,input[type=checkbox],input[type=range]{cursor:pointer}button{color:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #4278d1;outline-offset:3px}button{border:1px solid var(--line);background:white;padding:8px 12px;border-radius:7px;font-weight:550}button:hover{border-color:#8b9cc0;background:#eef2f8}.topbar{background:var(--forest);color:white}.topinner,.page{max-width:1570px;margin:auto}.topinner{padding:12px 3%;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand,.inline,.actions,.split,.seg,.tags,.toolrow,.tabs{display:flex;align-items:center;gap:9px}.brand{font-size:15px;font-weight:650;letter-spacing:.015em}.brand b{display:grid;place-items:center;background:var(--lime);color:var(--forest);width:32px;height:32px;border-radius:8px}.brand small{border-left:1px solid #cdd6e6;padding-left:12px;margin-left:3px;font-size:13px;font-weight:400;color:#606978}.icon{width:18px;height:18px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.brand b .icon{width:23px;height:23px}.topbar button{border-color:#b7c6e0;background:transparent;color:#ffffff}.topbar button:hover{background:#2a4fa0}.page{padding:25px 3% 40px}.headline{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:21px}.eyebrow{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase}.headline h1{font-size:clamp(32px,3.2vw,48px);letter-spacing:-.055em;line-height:1.08;margin:5px 0 7px}.headline p,.sectionhead p,.desc{margin:0;color:var(--muted);font-size:13px}.actions{flex-wrap:wrap}.primary{background:var(--forest);color:white;border-color:var(--forest)}.primary:hover{background:var(--pine);border-color:var(--pine)}.withicon{display:inline-flex;align-items:center;justify-content:center;gap:7px}.withicon .icon{width:16px;height:16px}.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}.kpi{border:1px solid var(--line);border-radius:12px;background:white;padding:16px 19px;min-width:0}.kpi.feature{background:var(--forest);color:white;border-color:var(--forest)}.kpi .label{font-size:13px;font-weight:550}.kpi .number{display:block;font-size:clamp(23px,2.25vw,37px);letter-spacing:-.045em;line-height:1.2;margin:8px 0 4px;font-weight:650}.kpi small{font-size:12px;color:var(--muted)}.kpi.feature small{color:var(--mint)}.kpi.feature .number{color:var(--lime)}
@@ -47,12 +47,32 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:0;color:var(--ink
 .filterbar{align-items:start}.multi{position:relative;flex:1 1 145px;min-width:0}.multi summary{list-style:none;cursor:pointer}.multi summary::-webkit-details-marker{display:none}.multi summary small{color:#596879;font-size:11px}.multi summary strong{display:block;border:1px solid #c8d4e6;border-radius:6px;padding:6px 22px 6px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;position:relative;font-weight:500;font-size:13px}.multi summary strong:after{content:'▾';position:absolute;right:7px}.choices{position:absolute;background:white;border:1px solid #c9d5ea;border-radius:8px;padding:7px;min-width:100%;width:max-content;max-width:min(310px,88vw);max-height:280px;overflow:auto;box-shadow:0 8px 22px #17346724;z-index:6}.filterbar .choices label{display:flex;align-items:center;gap:7px;padding:5px;color:#172f54;font-size:13px;cursor:pointer}.choices input{accent-color:#163881}.multi:last-child .choices{right:0}.tableTotals{display:flex;gap:8px 18px;align-items:baseline;flex-wrap:wrap;padding:11px 16px;background:#eef3fa;color:#163881;font-size:13px}.tableTotals span{white-space:nowrap}.tableTotals b{font-variant-numeric:tabular-nums}.multi[open]{z-index:5}@media(max-width:600px){.multi{flex-basis:100%}.choices{width:100%;position:static;max-width:100%}}
 .locchart{margin:20px 0;padding-top:12px;border-top:1px solid var(--line)}.locchart ol{list-style:none;margin:10px 0;padding:4px 10px 4px 0;max-height:330px;overflow:auto}.locchart li{display:grid;grid-template-columns:minmax(105px,36%) minmax(32px,1fr) 42px;gap:9px;align-items:center;font-size:13px;padding:4px 0}.locchart li>i{height:9px;background:#e8eef7;border-radius:3px}.locchart li b{display:block;min-width:2px;height:100%;background:#2a4fa0;border-radius:3px}.locchart li strong{text-align:right;color:#163881}
 @media(min-width:880px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:761px) and (max-width:879px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+dialog:has(.client-card){width:1320px;max-width:calc(100vw - 24px)}
+.client-card .tablewrap{overflow-x:visible}
+.client-card table{table-layout:fixed}
+.client-card th,.client-card td{padding:8px;white-space:normal;overflow-wrap:anywhere}
+.client-card th:first-child,.client-card td.name{width:20%;min-width:0}
+.client-card td input,.client-card td select{width:100%;min-width:0;max-width:100%;padding:7px}
+.client-card .client-totals{grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:10px;margin:8px 0 14px}
+.client-card .client-totals .kpi{min-width:0;padding:12px 14px;box-shadow:none}
+.client-card .client-totals .kpi small:empty{display:none}
+.client-card .client-totals .number{font-size:20px;overflow-wrap:anywhere}
+.client-card input[data-plan-mode="manual"]{background:#eef3ff;border-color:#829ecc}
+@media(max-width:360px){.client-card .client-totals{grid-template-columns:1fr}}
+@media(max-width:840px){
+ .client-card table,.client-card tbody{display:block}
+ .client-card thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .client-card tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:10px;margin-bottom:10px;border:1px solid var(--line);border-radius:8px}
+ .client-card td{display:block;border:0;padding:0;text-align:left;min-width:0}
+ .client-card td.name{grid-column:1/-1;width:auto;max-width:none;font-weight:650}
+ .client-card td:not(.name)::before{content:attr(data-label);display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topinner"><div class="brand"><b aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 18V9l6-4v7l6-4v5l6-4v9zM7 18v-2m5 2v-2m5 2v-2"/></svg></b>УМК <small>Коммерческое планирование</small></div><button data-action="help">Как считается план</button></div></header>
 <main class="page">
-<div class="headline"><div><div class="eyebrow">Сетевое общественное питание · 2027 · Версия <span id="fileVersion">0.24</span></div><h1>План прямых продаж сетевой HoReCa</h1><p>12 групп продукции</p></div><div class="actions"><button data-action="add">＋ Добавить клиента</button><button class="primary" data-action="xlsx">Скачать Excel&nbsp; ↓</button><button class="primary" data-action="summaryXlsx">Сводный план&nbsp; ↓</button><button class="primary" data-action="saveShared" hidden>Сохранить общий план</button></div></div>
+<div class="headline"><div><div class="eyebrow">Сетевое общественное питание · 2027 · Версия <span id="fileVersion">0.29</span></div><h1>План прямых продаж сетевой HoReCa</h1><p>12 групп продукции</p></div><div class="actions"><button data-action="add">＋ Добавить клиента</button><button class="primary" data-action="xlsx">Скачать Excel&nbsp; ↓</button><button class="primary" data-action="summaryXlsx">Сводный план&nbsp; ↓</button><button class="primary" data-action="saveShared" hidden>Сохранить общий план</button></div></div>
 <div id="kpis" class="kpis"></div>
 <div class="scenario panel"><div class="inline"><b>Сценарий</b><div class="seg" id="presets"></div></div><div class="inline"><span class="subtle">Годовой и помесячный план</span>
 <span class="chip">т</span></div></div>
@@ -204,11 +224,11 @@ function estimatedDemand(market,outlets){
 for(const client of seed.clients)Object.assign(client.d,estimatedDemand(client.market,client.outlets));
 const months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const sources={est:'Рейтинг',user:'Ручной ввод'};
-function source(c,k){return c.type==='user'||S.ov[c.id]?.c?.[k]?.d!=null?'user':'est';}
+function source(c,k,settings=S.ov[c.id]){return c.type==='user'||settings?.c?.[k]?.d!=null?'user':'est';}
 function sourceLabel(c,k){return source(c,k)==='user'?sources.user:'';}
 function badge(c,k){const label=sourceLabel(c,k);return label?'<span class="sourcebadge src-user">'+label+'</span>':'';}
-function lineFits(c,k){return matchesFilter('type',source(c,k))&&fits(c);}
-function hasKnownDemand(c){return S.selected.some(k=>lineFits(c,k)&&(S.ov[c.id]?.c?.[k]?.d??c.d[k])!=null);}
+function lineFits(c,k,settings,active){return matchesFilter('type',source(c,k,settings))&&fits(c,active);}
+function hasKnownDemand(c){return S.selected.some(k=>lineFits(c,k)&&monthlyDemand(c,k)!=null);}
 const stageNames={core:'Доля в действующих клиентах',cross:'Прирост новой категорией',fresh:'Новые клиенты'};
 const stageColors={core:'#2a4fa0',cross:'#a5f018',fresh:'#547bc0'};
 const stageKeys=Object.keys(stageNames), mixKeys=['organic',...stageKeys];
@@ -421,60 +441,60 @@ function storageInfo(){
  }
  $('#storeState').textContent=storageOK?'Настройки сохраняются в этом браузере':'Для сохранения скачайте сценарий в JSON';}
 function isActive(c){return c.active||ids.some(k=>c.b[k]>0);}
-function isIntro(c,k){
- const override=S.ov[c.id]?.c?.[k]?.intro;
- return override==null?basis(c,k).annual===0:Boolean(override);
-}
-function basis(c,k){
+function basis(c,k,settings=S.ov[c.id]){
  if(c.forecast2026!=null)return {annual:c.forecast2026[k]??0,source:'Прогноз 2026 из Excel'};
- const manual=S.ov[c.id]?.c?.[k]?.base;
+ const manual=settings?.c?.[k]?.base;
  return {annual:manual??0,source:manual==null?'Нет прогноза 2026':'Ручной прогноз 2026'};
 }
-function stageFor(c,k,active){
- if(!active)return 'fresh';
- return isIntro(c,k)||(!c.active&&!(c.b[k]>0))?'cross':'core';
+function monthlyDemand(c,k,settings=S.ov[c.id],estimate=settings?.c?.[k]?.d??c.d[k]){
+ const forecast=basis(c,k,settings).annual/12;
+ return forecast>0?Math.max(estimate??0,forecast):estimate;
 }
-function targetFor(c,k,eligible){
- const z=S.ov[c.id]?.c?.[k]||{},cat=eligible?(S.catGoals[k]||{}):{},segment=eligible?(S.marketGoals[c.market]||{}):{};
- const currentPoints=100*(c.ratio??0),base=basis(c,k),d=z.d??c.d[k]??0;
+function stageFor(c,k,active,settings=S.ov[c.id]){
+ if(!active)return 'fresh';
+ const baseline=basis(c,k,settings).annual;
+ const intro=settings?.c?.[k]?.intro??(baseline===0);
+ return intro||(!c.active&&!(baseline>0))?'cross':'core';
+}
+function targetFor(c,k,eligible,settings=S.ov[c.id]){
+ const z=settings?.c?.[k]||{},cat=eligible?(S.catGoals[k]||{}):{},segment=eligible?(S.marketGoals[c.market]||{}):{};
+ const currentPoints=100*(c.ratio??0),base=basis(c,k,settings),d=monthlyDemand(c,k,settings)??0;
  const baseDepth=d&&currentPoints?Math.min(100,base.annual/(12*d*currentPoints/100)*100):0;
  const points=z.points??segment.points??cat.points??(eligible?S.points:null);
  const depth=z.depth??segment.depth??cat.depth??(eligible?S.depth:null);
  return {points:points??currentPoints,depth:depth??baseDepth,explicit:points!=null||depth!=null};
 }
-function fits(c){
- return matchesFilter('market',c.market)&&matchesFilter('region',c.region)&&matchesFilter('relation',isActive(c)?'active':'new');
+function fits(c,active=isActive(c)){
+ return matchesFilter('market',c.market)&&matchesFilter('region',c.region)&&matchesFilter('relation',active?'active':'new');
 }
 function blank(){return {okb:0,akb:0,reach:Array(12).fill(0),centres:0,d:0,b:0,plan:0,organic:0,core:0,cross:0,fresh:0,m:Array(12).fill(0),left:0,unallocated:0};}
 function add(t,l){for(const k of ['okb','akb','centres','d','b','plan',...mixKeys,'left','unallocated'])t[k]+=l[k];for(let i=0;i<12;i++){t.m[i]+=l.m[i];t.reach[i]+=l.reach[i];}return t;}
-function manualGrowth(z){return z.growth??null;}
-function modelLine(c,k,eligible,active){
- const o=S.ov[c.id]||{}, z=o.c?.[k]||{}, demand=z.d??c.d[k], d=demand??0, b=c.b[k]??0, l=blank();
- const kind=stageFor(c,k,active);
- if(z.annualPlan!=null||z.growth!=null){
-  l.d=d*12;l.b=b*12;
-  if(z.annualPlan!=null){l.plan=z.annualPlan;l.m.fill(l.plan/12);}
-  else{
-   l.m=l.m.map((_,i)=>b+z.growth*(kind==='core'?(i+1>=(o.m??1)?1:0):(i+1)/12));
-   l.plan=l.m.reduce((sum,n)=>sum+n,0);
-  }
+function growthMonths(kind,start=1){return kind==='core'?13-start:6.5;}
+function modelLine(c,k,eligible,active,o=S.ov[c.id]||{}){
+ const z=o.c?.[k]||{}, demand=monthlyDemand(c,k,o), d=demand??0, l=blank();
+ const kind=stageFor(c,k,active,o);
+ l.d=d*12;l.b=basis(c,k,o).annual;
+ if(z.annualPlan!=null||l.b>0){
+  l.plan=z.annualPlan??l.b;
+  l.m.fill(l.plan/12);
   l[kind]=l.plan-l.b;l.left=Math.max(0,l.d-l.plan);return l;
  }
- const organicTarget=Math.max(0,b*(1+S.organic/100));
- const org=eligible&&S.on.organic?(demand==null?organicTarget:Math.min(Math.max(b,d),organicTarget)):b;
- const target=targetFor(c,k,eligible);
+ if(z.growth!=null){
+  l.m=l.m.map((_,i)=>z.growth*(kind==='core'?(i+1>=(o.m??1)?1:0):(i+1)/12));
+  l.plan=l.m.reduce((sum,n)=>sum+n,0);
+  l[kind]=l.plan;l.left=Math.max(0,l.d-l.plan);return l;
+ }
+ const target=targetFor(c,k,eligible,o);
  const probability=kind==='fresh'?(o.win??S.win)/100:1;
  const personal=z.points!=null||z.depth!=null;
  const enabled=eligible?S.on[kind]:personal;
  const goal=d*(target.points/100)*(target.depth/100);
- const modeled=enabled&&target.explicit&&demand!=null?(goal-org)*probability:0;
- const gain=modeled;
- l.d=12*d;l.b=12*b;l.organic=12*(org-b);
+ const gain=enabled&&target.explicit&&demand!=null?goal*probability:0;
  l.m=l.m.map((_,i)=>{
-  if(kind==='core')return org+(i+1>=(o.m??1)?gain:0);
-  return org+gain*(i+1)/12;
+  if(kind==='core')return i+1>=(o.m??1)?gain:0;
+  return gain*(i+1)/12;
  });
- l.plan=l.m.reduce((a,b)=>a+b,0);l[kind]=l.plan-12*org;
+ l.plan=l.m.reduce((a,b)=>a+b,0);l[kind]=l.plan;
  l.left=Math.max(0,l.d-l.plan);
  return l;
 }
@@ -524,7 +544,7 @@ function renderControls(){
  renderScenarioBar();
  const input=(label,id,value,hint)=>'<label class="pctfield">'+label+numInput(value,'data-general="'+id+'" max="100"',hint)+'</label>';
  const switches=stageKeys.map(k=>'<label class="pctfield"><span><input class="switch" style="width:32px" type="checkbox" data-on="'+k+'" '+(S.on[k]?'checked':'')+'> '+stageNames[k]+'</span></label>').join('');
- $('#levers').innerHTML='<div class="sec"><h3>Цель к декабрю</h3>'+input('Покрытие точек, %','points',S.points,'АКБ / ОКБ из рейтинга')+input('Доля потребности охваченных точек, %','depth',S.depth,'Как на начало года')+'<p>Задайте обе доли. Например, 20% точек × 50% их потребности дают 10% потребления сети.</p>'+btn('catTargets','Цели по категориям','manage')+'</div><div class="sec"><details><summary>Сроки и вероятность</summary><p>Для действующей категории цель применяется с месяца, указанного в карточке. Для новых сетей и категорий объём растёт равными шагами до декабря.</p>'+input('Вероятность подключения новой сети, %','win',S.win,'100')+'<label class="pctfield">Органический рост к прогнозу 2026, %<input type="number" min="-30" max="30" step="any" data-general="organic" value="'+S.organic+'"></label>'+switches+'</details></div>';
+ $('#levers').innerHTML='<div class="sec"><h3>Цель к декабрю</h3>'+input('Покрытие точек, %','points',S.points,'АКБ / ОКБ из рейтинга')+input('Доля потребности охваченных точек, %','depth',S.depth,'Как на начало года')+'<p>Задайте обе доли. Например, 20% точек × 50% их потребности дают 10% потребления сети.</p>'+btn('catTargets','Цели по категориям','manage')+'</div><div class="sec"><details><summary>Сроки и вероятность</summary><p>Для действующей категории цель применяется с месяца, указанного в карточке. Для новых сетей и категорий объём растёт равными шагами до декабря.</p>'+input('Вероятность подключения новой сети, %','win',S.win,'100')+switches+'</details></div>';
 
  const all=buildClients(), filters=[
  ['market','Специализация клиента','Все специализации',[...new Set(all.map(x=>x.market))].sort((a,b)=>a.localeCompare(b,'ru')).map(x=>[x,x])],
@@ -586,7 +606,7 @@ function reportRows(view,order,searchList=true){
 function countsHead(key){return tableHead('akb','АКБ')+tableHead('okb','ОКБ')+tableHead('actualCoverage','Факт покрытия ОКБ, %')+tableHead('coverage','План покрытия ОКБ, %')+(key==='clients'?'':tableHead('centres','Число ЦПР'));}
 function countsCells(a,key,month=11){return '<td>'+fmt(a.akb)+'</td><td>'+fmt(a.okb)+'</td><td>'+pct(actualCoverage(a))+'</td><td>'+pct(coverage(a,month))+'</td>'+(key==='clients'?'':'<td>'+fmt(a.centres)+'</td>');}
 function tableTotals(a,key){
- const fields=[['АКБ',fmt(a.akb)],['ОКБ',fmt(a.okb)],['Факт покрытия ОКБ',pct(actualCoverage(a))],['План покрытия ОКБ',pct(coverage(a))],['Число ЦПР',fmt(a.centres)],['Потребность',nvol(a.d)+' т'],['Прогноз 2026',nvol(a.b)+' т'],['План года',nvol(a.plan)+' т']];
+ const fields=[['АКБ',fmt(a.akb)],['ОКБ',fmt(a.okb)],['Факт покрытия ОКБ',pct(actualCoverage(a))],['План покрытия ОКБ',pct(coverage(a))],['Число ЦПР',fmt(a.centres)],['Прогноз 2026',nvol(a.b)+' т'],['Потребность',nvol(a.d)+' т'],['План года',nvol(a.plan)+' т']];
  if(key==='opps')fields.push(['Остаток',nvol(a.left)+' т']);
  return '<div class="tableTotals"><strong>Итого</strong>'+fields.map(([name,value])=>'<span>'+name+' <b>'+value+'</b></span>').join('')+'</div>';
 }
@@ -605,10 +625,10 @@ function renderResult(){
  const renderRows=paginated?list.slice(page*per,(page+1)*per):list;
  const mainHead=tableHead('name',view==='cat'?'Категория продукции':isClient?'Сеть':view==='geo'?'Регион':view==='fo'?'Федеральный округ':'Специализация');
  
- const head=mainHead+countsHead(view)+tableHead('d','Потребность')+tableHead('b','Прогноз 2026')+tableHead('plan','План года')+tableHead('delta','Прирост')+(view==='opps'?tableHead('gap','Остаток'):'<th>Доля, %</th>');
+ const head=mainHead+countsHead(view)+tableHead('b','Прогноз 2026')+tableHead('d','Потребность')+tableHead('plan','План года')+tableHead('delta','Прирост')+(view==='opps'?tableHead('gap','Остаток'):'<th>Доля, %</th>');
  const body=renderRows.map(r=>{
   const title=isClient?'<button class="namebtn" data-client="'+esc(r.id)+'">'+esc(r.name)+'</button><small>'+esc(r.id)+' · '+esc(r.c.market)+' · '+esc(r.c.region)+' · '+(r.c.type==='pool'?'Без распределения':'<span class="status '+(isActive(r.c)?'existing':'new')+'">'+(isActive(r.c)?'Действующий':'Новый')+'</span>')+(S.ov[r.id]?' · свои цели':'')+'</small>'+[...new Set(S.selected.filter(k=>lineFits(r.c,k)).map(k=>badge(r.c,k)))].join(''):view==='cat'?'<button class="namebtn" data-assort="1">'+esc(r.name)+'</button>':esc(r.name);
-  return '<tr><td class="name">'+title+'</td>'+countsCells(r.a,view)+(isClient&&!hasKnownDemand(r.c)?'<td>—</td>':voltd(r.a.d))+forecastTd(r.a.b)+voltd(r.a.plan,'target')+deltaTd(r.a)+(view==='opps'?voltd(gap(r.a)):'<td>'+(r.a.d?fmt(share(r.a),1)+'<span class="track"><i style="width:'+Math.min(100,share(r.a))+'%"></i></span>':'—')+'</td>')+'</tr>';
+  return '<tr><td class="name">'+title+'</td>'+countsCells(r.a,view)+forecastTd(r.a.b)+(isClient&&!hasKnownDemand(r.c)?'<td>—</td>':voltd(r.a.d))+voltd(r.a.plan,'target')+deltaTd(r.a)+(view==='opps'?voltd(gap(r.a)):'<td>'+(r.a.d?fmt(share(r.a),1)+'<span class="track"><i style="width:'+Math.min(100,share(r.a))+'%"></i></span>':'—')+'</td>')+'</tr>';
  }).join('');
  const title={cat:'План по категориям',clients:'Клиентский план',opps:'Свободная потребность',geo:'План по регионам',fo:'План по федеральным округам',segments:'План по специализациям'}[view];
  const subtitle=view==='opps'?'Потребность за вычетом годового плана, '+u:'Продажи за год, '+u;
@@ -683,33 +703,60 @@ function locationChart(c){
  const note=c.sharedLocations?'В реестре две компании с этим названием. График показывает общее распределение по названию сети.':'Источник — «Точки общепита — все регионы», лист «Точки рынка».';
  return '<section class="locchart">'+heading+'<p>'+fmt(total)+' точек · Регионов: '+rows.length+'. '+note+'</p><ol tabindex="0" aria-label="Число точек по регионам, по убыванию">'+bars+'</ol></section>';
 }
+function clientTable(title,columns,rows){
+ const header=columns.map(label=>'<th scope="col">'+esc(label)+'</th>').join('');
+ const body=rows.map(row=>'<tr>'+row.map((cell,i)=>cell.replace('<td','<td data-label="'+esc(columns[i])+'"')).join('')+'</tr>').join('');
+ return table(title,header,body);
+}
+function clientTotals(lines,knownDemand){
+ const totals=lines.reduce((t,l)=>({b:t.b+l.b,d:t.d+l.d,plan:t.plan+l.plan}),{b:0,d:0,plan:0});
+ return kpi('Прогноз 2026',nvol(totals.b)+' т/год','')
+  +kpi('Потребность',knownDemand?nvol(totals.d)+' т/год':'—','')
+  +kpi('План 2027',nvol(totals.plan)+' т/год','',true)
+  +kpi('Прирост к прогнозу 2026',signed(totals.plan-totals.b)+' т/год','');
+}
 function clientDialog(id){
  const c=clients.find(x=>x.id===id);if(!c)return;showing=id;
  const o=S.ov[id]||{c:{}};
  const active=isActive(c);
+ const lines=[];
+ let knownDemand=false;
  const rows=ids.map(k=>{
-  const originalNeed=c.d[k];
+  const originalNeed=monthlyDemand(c,k,o,c.d[k]??null);
   const z=o.c[k]||{}, target=targetFor(c,k,lineFits(c,k)||!S.scope),line=modelLine(c,k,lineFits(c,k)||!S.scope,active);
   const factor=(f,label)=>numInput(z[f],'data-clientfactor="'+f+'-'+k+'" max="100" aria-label="'+label+' · '+categories[k]+'"',fv(target[f]));
-  const forecast=c.forecast2026!=null?forecastTd(line.b):'<td>'+numInput(z.base,'data-forecast="'+k+'" aria-label="Прогноз 2026, т/год"','0')+'</td>';
-  return '<tr><td class="name">'+categories[k]+'<small>'+esc(stageNames[stageFor(c,k,active)])+'</small></td>'+forecast+'<td>'+numInput(z.d==null?null:z.d*12000,'data-need="'+k+'" aria-label="Потребность, кг/год"',originalNeed!=null?fv(originalNeed*12000):'нет данных')+'</td><td>'+factor('points','Покрытие точек')+'</td><td>'+factor('depth','Доля потребности')+'</td>'+'<td>'+numInput(z.annualPlan==null?null:z.annualPlan*1000,'data-volume="'+k+'" aria-label="Ручной план 2027, кг за год · '+categories[k]+'"','по сценарию')+'</td>'+voltd(line.plan,'target')+deltaTd(line)+'</tr>';
- }).join('');
+  lines.push(line);
+  knownDemand=knownDemand||monthlyDemand(c,k,o)!=null;
+  const forecast=c.forecast2026!=null?forecastTd(line.b):'<td>'+numInput(z.base,'data-forecast="'+k+'" aria-label="Прогноз 2026, т/год · '+categories[k]+'"','0')+'</td>';
+  return ['<td class="name">'+categories[k]+'<small>'+esc(stageNames[stageFor(c,k,active)])+'</small></td>',forecast,
+   '<td>'+numInput(z.d==null?null:line.d,'data-need="'+k+'" aria-label="Потребность, т/год · '+categories[k]+'"',originalNeed!=null?fv(originalNeed*12):'нет данных')+'</td>',
+   '<td>'+factor('points','Покрытие точек')+'</td>','<td>'+factor('depth','Доля потребности')+'</td>',
+   '<td>'+numInput(line.plan,'data-volume="'+k+'" data-plan-mode="'+(z.annualPlan==null?'auto':'manual')+'" aria-label="План 2027, т/год · '+categories[k]+'"')+'</td>'];
+ });
+ const totalLine='<h3>Итого по всем видам продукции</h3><div id="clientPlanTotals" class="kpis client-totals" aria-live="polite">'+clientTotals(lines,knownDemand)+'</div>';
  const extras=ids.map(k=>{
   const z=o.c[k]||{};
-  const status=active?'<select data-intro="'+k+'" aria-label="Статус категории">'+opt('','По прогнозу 2026',z.intro==null?'':'set')+opt('0','Действующая',String(z.intro))+opt('1','Новая',String(z.intro))+'</select>':'Новая сеть';
-  return '<tr><td class="name">'+categories[k]+'</td><td>'+status+'</td><td>'+numInput(z.growth==null?null:z.growth*1000,'data-target="'+k+'" aria-label="Ручной прирост, кг/мес."','по долям')+'</td></tr>';
- }).join('');
+  const status=active?'<select data-intro="'+k+'" aria-label="Статус категории · '+categories[k]+'">'+opt('','По прогнозу 2026',z.intro==null?'':'set')+opt('0','Действующая',String(z.intro))+opt('1','Новая',String(z.intro))+'</select>':'Новая сеть';
+  const growth=z.growth==null?null:z.growth*growthMonths(stageFor(c,k,active),o.m);
+  return ['<td class="name">'+categories[k]+'</td>','<td>'+status+'</td>',
+   '<td>'+numInput(growth,'data-target="'+k+'" aria-label="Ручной прирост, т/год · '+categories[k]+'"','по долям')+'</td>'];
+ });
 
- const details=c.raw?'<details class="carddetails"><summary>Данные рейтинга · строка '+id.slice(1)+'</summary><p>ОКБ — '+fmt(c.outlets)+' торговых точек. АКБ — '+(c.activeOutlets??'не указана')+'. Покрытие точек — '+fmt(c.ratio*100,1)+'%. Холдинг — '+esc(c.group||'не указан')+'. Вид продукции в рейтинге — '+esc(c.product===categories.mix?'Творожно-сливочные сыры и маскарпоне':c.product||'не указан')+'.</p><p>Исходная потребность, кг/год: творожный сыр и маскарпоне — '+fmt(c.raw[0],1)+', моцарелла — '+fmt(c.raw[1],1)+'.</p></details>':'';
- const card='<div class="tags">'+[c.market,c.region,active?'Действующий':'Новый'].map(v=>'<span class="chip">'+esc(v)+'</span>').join('')+'</div><p>Охват на старте — '+fmt((c.ratio??0)*100,1)+'%'+(c.outlets?' ('+(c.activeOutlets??0)+' из '+fmt(c.outlets)+' точек)':'')+'. Введите объём на год в столбце «Ручной план 2027». Он фиксирует продажи по категории, включая ноль, и распределяется поровну по месяцам. Очистите поле для возврата к расчёту. Потребность трёх сырных категорий рассчитана по числу точек и нормам специализации. Если известна фактическая потребность, введите её в кг/год в нужной строке. Прогноз 2026 берётся из годовых объёмов по группам SKU с учётом справочника категорий. Для добавленной вручную сети его можно ввести в карточке. Пустые поля наследуют значения сценария. Итоги пересчитываются после сохранения.</p>'+table('План сети','<th>Категория</th><th>Прогноз 2026,<br>т/год</th><th>Потребность,<br>кг/год</th><th>Покрытие<br>точек, %</th><th>Доля их<br>потребности, %</th><th>Ручной план 2027,<br>кг/год</th><th>План 2027,<br>т</th><th>Прирост,<br>т</th>',rows)+'<details class="carddetails"><summary>Сроки и ручной прирост</summary>'+table('Исходные параметры','<th>Категория</th><th>Статус категории</th><th>Прирост, кг/мес.</th>',extras)+'<p>При пустом годовом плане ручной прирост фиксирует прибавку к прогнозу 2026. Поле можно оставить пустым для плана по двум долям.</p><div class="formgrid">'+(active?field('Месяц изменения действующих поставок','<select id="clientMonth">'+opt('','Январь по умолчанию','')+months.map((m,i)=>opt(i+1,m,o.m)).join('')+'</select>'):field('Вероятность сделки, %',numInput(o.win,'id="clientWin" max="100"',String(S.win))))+'</div></details>'+locationChart(c)+details;
+ const details=c.raw?'<details class="carddetails"><summary>Данные рейтинга · строка '+id.slice(1)+'</summary><p>ОКБ — '+fmt(c.outlets)+' торговых точек. АКБ — '+(c.activeOutlets??'не указана')+'. Покрытие точек — '+fmt(c.ratio*100,1)+'%. Холдинг — '+esc(c.group||'не указан')+'. Вид продукции в рейтинге — '+esc(c.product===categories.mix?'Творожно-сливочные сыры и маскарпоне':c.product||'не указан')+'.</p><p>Исходная потребность, т/год: творожный сыр и маскарпоне — '+fmt(c.raw[0]/1000,1)+', моцарелла — '+fmt(c.raw[1]/1000,1)+'.</p></details>':'';
+ const card='<section class="client-card"><div class="tags">'+[c.market,c.region,active?'Действующий':'Новый'].map(v=>'<span class="chip">'+esc(v)+'</span>').join('')+'</div><p>Охват на старте — '+fmt((c.ratio??0)*100,1)+'%'+(c.outlets?' ('+(c.activeOutlets??0)+' из '+fmt(c.outlets)+' точек)':'')+'. При положительном прогнозе 2026 столбец «План 2027» повторяет прогноз. Для остальных позиций объём рассчитывается по сценарию. Введите число, включая ноль, чтобы зафиксировать годовой план. Ручной план выделен цветом и распределяется поровну по месяцам. Очистите поле, чтобы вернуться к расчёту. Потребность трёх сырных категорий рассчитана по числу точек и нормам специализации. Уточнённую потребность можно ввести в т/год. Если прогноз 2026 выше оценки, потребность равна прогнозу. Прогноз 2026 берётся из годовых объёмов по группам SKU с учётом справочника категорий. Для добавленной вручную сети его можно ввести в карточке. Остальные пустые поля наследуют значения сценария.</p>'+totalLine+clientTable('План сети',['Категория','Прогноз 2026, т/год','Потребность, т/год','Покрытие точек, %','Доля потребности, %','План 2027, т/год'],rows)+'<details class="carddetails" open><summary>Сроки и ручной прирост</summary>'+clientTable('Исходные параметры',['Категория','Статус категории','Ручной прирост, т/год'],extras)+'<p>Ручной прирост применяется к позициям без положительного прогноза 2026, если годовой план не задан вручную. Прирост распределяется по месяцам с учётом статуса категории и месяца начала.</p><div class="formgrid">'+(active?field('Месяц изменения действующих поставок','<select id="clientMonth">'+opt('','Январь по умолчанию','')+months.map((m,i)=>opt(i+1,m,o.m)).join('')+'</select>'):field('Вероятность сделки, %',numInput(o.win,'id="clientWin" max="100"',String(S.win))))+'</div></details>'+locationChart(c)+details+'</section>';
 
  dialog(c.raw?'Foodservice · строка '+id.slice(1):'Карточка клиента',c.n,card,cancelSave('saveClient'));if($('#clientMonth'))$('#clientMonth').value=o.m||'';
 }
-function saveClient(){
- const c=clients.find(x=>x.id===showing), o={c:{}};for(const k of ids){
-  const d=num($('[data-need="'+k+'"]')),target=num($('[data-target="'+k+'"]'));
-  const z={};const annual=num($('[data-volume="'+k+'"]'));if(annual!==null)z.annualPlan=annual/1000;
-  if(d!==null)z.d=d/12000;if(target!==null){z.growth=target/1000;}
+function readClientSettings(c){
+ const o={c:{}};
+ for(const k of ids){
+  const d=num($('[data-need="'+k+'"]')),plan=$('[data-volume="'+k+'"]');
+  const z={};
+  if(plan.dataset.planMode==='manual'){
+   const annual=num(plan);
+   if(annual!==null)z.annualPlan=annual;
+  }
+  if(d!==null)z.d=d/12;
   for(const f of ['points','depth']){const value=num($('[data-clientfactor="'+f+'-'+k+'"]'),100);if(value!==null)z[f]=value;}
   const status=$('[data-intro="'+k+'"]');if(status&&status.value!=='')z.intro=Number(status.value);
   const forecast=$('[data-forecast="'+k+'"]');
@@ -718,24 +765,63 @@ function saveClient(){
  }
 
  if($('#clientMonth')?.value)o.m=Number($('#clientMonth').value);
+ const active=c.active||ids.some(k=>basis(c,k,o).annual>0);
+ for(const k of ids){
+  const target=num($('[data-target="'+k+'"]'));
+  if(target!==null)(o.c[k]??={}).growth=target/growthMonths(stageFor(c,k,active,o),o.m);
+ }
  if($('#clientWin')){const w=num($('#clientWin'),100);if(w!==null)o.win=w;}
+ return o;
+}
+function refreshClientPlan(editing){
+ const c=clients.find(x=>x.id===showing);
+ if(!c)return;
+ let o;
+ try{o=readClientSettings(c);}catch{return;}
+ const active=c.active||ids.some(k=>basis(c,k,o).annual>0);
+ let knownDemand=false;
+ const lines=ids.map(k=>{
+  const line=modelLine(c,k,lineFits(c,k,o,active)||!S.scope,active,o);
+  const estimate=o.c[k]?.d;
+  knownDemand=knownDemand||monthlyDemand(c,k,o)!=null;
+  const need=$('[data-need="'+k+'"]');
+  const defaultDemand=monthlyDemand(c,k,o,c.d[k]??null);
+  need.placeholder=defaultDemand==null?'нет данных':fv(defaultDemand*12);
+  if(!editing&&estimate!=null&&estimate<line.b/12){
+   need.value=fv(line.d);
+   need.dataset.original=String(line.d);
+  }
+  const field=$('[data-volume="'+k+'"]');
+  if(field!==editing&&field.dataset.planMode==='auto'){
+   field.value=fv(line.plan);
+   field.dataset.original=String(line.plan);
+  }
+  return line;
+ });
+ $('#clientPlanTotals').innerHTML=clientTotals(lines,knownDemand);
+}
+function saveClient(){
+ const c=clients.find(x=>x.id===showing), o=readClientSettings(c);
+ for(const [k,z] of Object.entries(o.c)){
+  if(z.d!=null)z.d=monthlyDemand(c,k,o);
+ }
  if(Object.keys(o.c).length||own(o,'win')||own(o,'m'))S.ov[c.id]=o;else delete S.ov[c.id];custom();done();
 }
-function addDialog(){dialog('Клиентский план','Добавить клиента','<div class="formgrid">'+field('Название сети','<input id="newName" maxlength="220" required>')+'</div><div class="formgrid">'+field('Специализация','<input id="newMarket" list="markets"><datalist id="markets">'+[...new Set(clients.map(c=>c.market))].filter(x=>x!=='Без распределения').map(x=>opt(x,x)).join('')+'</datalist>')+field('Регион','<input id="newRegion" list="regions"><datalist id="regions">'+[...new Set(clients.map(c=>c.region))].filter(x=>x!=='Без распределения').map(x=>opt(x,x)).join('')+'</datalist>')+'</div><div class="formgrid">'+field('ОКБ, точек',numInput(null,'id="newOkb"','нет данных','1'))+field('АКБ, точек',numInput(null,'id="newAkb"','нет данных','1'))+'</div><h3>Потребность, кг/год</h3><p>Оставьте поля пустыми для расчёта по специализации и числу точек.</p><div class="formgrid">'+ids.map(k=>field(categories[k],numInput(null,'id="newNeed-'+k+'"','по норме, если есть'))).join('')+'</div><label class="checklabel"><input type="checkbox" id="newActive">Уже работает с УМК</label>',btn('close','Отмена')+btn('create','Создать карточку','primary'),true);}
+function addDialog(){dialog('Клиентский план','Добавить клиента','<div class="formgrid">'+field('Название сети','<input id="newName" maxlength="220" required>')+'</div><div class="formgrid">'+field('Специализация','<input id="newMarket" list="markets"><datalist id="markets">'+[...new Set(clients.map(c=>c.market))].filter(x=>x!=='Без распределения').map(x=>opt(x,x)).join('')+'</datalist>')+field('Регион','<input id="newRegion" list="regions"><datalist id="regions">'+[...new Set(clients.map(c=>c.region))].filter(x=>x!=='Без распределения').map(x=>opt(x,x)).join('')+'</datalist>')+'</div><div class="formgrid">'+field('ОКБ, точек',numInput(null,'id="newOkb"','нет данных','1'))+field('АКБ, точек',numInput(null,'id="newAkb"','нет данных','1'))+'</div><h3>Потребность, т/год</h3><p>Оставьте поля пустыми для расчёта по специализации и числу точек.</p><div class="formgrid">'+ids.map(k=>field(categories[k],numInput(null,'id="newNeed-'+k+'"','по норме, если есть'))).join('')+'</div><label class="checklabel"><input type="checkbox" id="newActive">Уже работает с УМК</label>',btn('close','Отмена')+btn('create','Создать карточку','primary'),true);}
 function addClient(){const n=$('#newName').value.trim();if(!n)throw Error('Введите название клиента.');const id='u'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);const okb=num($('#newOkb')),akb=num($('#newAkb'));
  if([okb,akb].some(n=>n!=null&&!Number.isSafeInteger(n))||(akb!=null&&(okb==null||akb>okb)))throw Error('Укажите целое число точек. АКБ не может превышать ОКБ.');
- const inputs={};for(const k of ids){const d=num($('#newNeed-'+k));if(d!==null)inputs[k]={d:d/12000};}if(Object.keys(inputs).length)S.ov[id]={c:inputs};S.added.push(manualClient(id,n,$('#newRegion').value.trim(),$('#newMarket').value.trim(),$('#newActive').checked,okb,akb));persist();render();clientDialog(id);}
+ const inputs={};for(const k of ids){const d=num($('#newNeed-'+k));if(d!==null)inputs[k]={d:d/12};}if(Object.keys(inputs).length)S.ov[id]={c:inputs};S.added.push(manualClient(id,n,$('#newRegion').value.trim(),$('#newMarket').value.trim(),$('#newActive').checked,okb,akb));persist();render();clientDialog(id);}
 function help(){
  const mappingRows=Object.entries(seed.forecastGroups).map(([group,key])=>'<tr><td class="name">'+esc(group)+'</td><td>'+esc(categories[key])+'</td></tr>').join('');
  const mapping='<details><summary>Сопоставление групп SKU с категориями</summary>'+table('Сопоставление групп SKU','<th>Группа SKU в отчёте</th><th>Категория в калькуляторе</th>',mappingRows)+'</details>';
 
- dialog('Методика','Как считается план','<h3>Покрытие ОКБ</h3><p>Факт — суммарная АКБ / суммарная ОКБ в отборе. План — целевое число охваченных точек / та же ОКБ. Число точек сети равно ОКБ × её плановая доля охвата. По категориям принимаем, что меньший набор точек входит в больший, и используем максимальный охват сети. В итогах расчёт ведётся без промежуточного округления. План охвата — цель до поправки на вероятность сделки и долю закупок. В календаре показан охват месяца, в остальных отчётах — декабря.</p><h3>Точки и центры принятия решений</h3><p>ОКБ — число всех точек сети, АКБ — число активных точек УМК из рейтинга. Для новой сети без активных точек АКБ равна нулю. Счётчики показывают исходный состав отбора. Один ЦПР соответствует одной компании. При сложении категорий сеть и её точки считаются один раз. Число ЦПР не зависит от того, заполнен ли регион. Для календаря состав отбора одинаков во всех месяцах.</p><p>Москва включена в Московскую область, Санкт-Петербург — в Ленинградскую область, Севастополь — в группу «Республика Крым». Это коммерческая группировка. Строки без географии включены в общий итог и показаны отдельно в региональном отчёте.</p><details><summary>Исключённые из базы форматы и компании</summary><ul><li>Кофейные автоматы и кофейни самообслуживания — Кофейный автомат, Автомат по продаже кофе, Кофейня самообслуживания, Lifehacker, Lifehacker coffee, Take&wake, Take&Wake Coffee, KofeLift</li><li>Агрегаторы доставки — Delivery Club, Chibbis.ru</li><li>Специализированная продуктовая розница — Рыбный магазин, Магазин овощей и фруктов</li><li>Промышленное производство мяса — Тульский мясокомбинат</li></ul></details><h3>Две доли для каждой сети и категории</h3><p>Месячная цель в декабре = годовая потребность категории / 12 × доля всех точек сети в плане × доля закупок УМК в охваченных точках. Обе доли вводятся в процентах от 0 до 100. Модель предполагает одинаковое среднее потребление категории по точкам сети и ровный спрос в течение года. Результат — оценка продаж, по выбранным сетям.</p><h3>Откуда берётся старт</h3><p>Из 500 компаний листа Foodservice в план включены 486. Каждая исходная строка считается отдельной компанией, в том числе при совпадении названий. Годовая потребность в творожно-сливочных сырах, маскарпоне и моцарелле равна норме на одну точку (кг/мес.) × числу точек × 12. Категория «Моцарелла» включает обычную и чеддеризованную моцареллу. Если норма не указана, потребность не включается в итог. Нулевая норма даёт нулевую потребность. Ручная потребность из карточки имеет приоритет. E — охват точек (АКБ / ОКБ). Прогноз 2026 — сумма столбца M «Наш объём по группе, т/год» из файла horeca_market_chains_products.xlsx по названиям сетей и категориям калькулятора. Группы соответствуют столбцу «Группа продуктов Новая» справочника категорий продуктов v0_14. Объёмы укрупнённых групп отчёта без однозначного соответствия учтены в «Прочее». Стартовый объём месяца равен 1/12 этого прогноза. Прирост за год равен плану 2027 минус прогноз 2026.</p><p>При положительном прогнозе категория по умолчанию действующая. Сеть считается действующей по рейтингу или при положительном прогнозе. Это допущение можно изменить по каждой категории в карточке клиента.</p><h3>Годовой план и декабрь</h3><p>У действующей категории целевой объём применяется с выбранного месяца (по умолчанию с января). До него действует стартовая база с органическим ростом. Если обе цели пусты, сохраняется база с органикой. Для новой сети или категории январь даёт 1/12 декабрьского объёма, февраль — 2/12, декабрь — 12/12. Для новой сети применяется вероятность сделки. Годовой план — сумма месяцев.</p><p>Например, новая сеть с потребностью 120 т/год при охвате 20% точек, доле 50% и вероятности 100% выйдет на 1 т в декабре и даст 6,5 т за год.</p><h3>Уровни настройки</h3><p>Каждый процент наследуется отдельно. Приоритет: карточка сети и категории, специализация, категория продукции, общая цель, исходное значение. Ручной годовой план имеет приоритет над ручным приростом и сценарием. Ручной прирост имеет приоритет над модельным. Чтобы считать только по долям, оставьте его пустым. Фильтры задают состав отчёта, а флажок под ними ограничивает применение общих целей выбранным отбором. Покрытие потребности планом равно годовому плану / годовой потребности этого отбора.</p>'+mapping);
+ dialog('Методика','Как считается план','<h3>Покрытие ОКБ</h3><p>Факт — суммарная АКБ / суммарная ОКБ в отборе. План — целевое число охваченных точек / та же ОКБ. Число точек сети равно ОКБ × её плановая доля охвата. По категориям принимаем, что меньший набор точек входит в больший, и используем максимальный охват сети. В итогах расчёт ведётся без промежуточного округления. План охвата — цель до поправки на вероятность сделки и долю закупок. В календаре показан охват месяца, в остальных отчётах — декабря.</p><h3>Точки и центры принятия решений</h3><p>ОКБ — число всех точек сети, АКБ — число активных точек УМК из рейтинга. Для новой сети без активных точек АКБ равна нулю. Счётчики показывают исходный состав отбора. Один ЦПР соответствует одной компании. При сложении категорий сеть и её точки считаются один раз. Число ЦПР не зависит от того, заполнен ли регион. Для календаря состав отбора одинаков во всех месяцах.</p><p>Москва включена в Московскую область, Санкт-Петербург — в Ленинградскую область, Севастополь — в группу «Республика Крым». Это коммерческая группировка. Строки без географии включены в общий итог и показаны отдельно в региональном отчёте.</p><details><summary>Исключённые из базы форматы и компании</summary><ul><li>Кофейные автоматы и кофейни самообслуживания — Кофейный автомат, Автомат по продаже кофе, Кофейня самообслуживания, Lifehacker, Lifehacker coffee, Take&wake, Take&Wake Coffee, KofeLift</li><li>Агрегаторы доставки — Delivery Club, Chibbis.ru</li><li>Специализированная продуктовая розница — Рыбный магазин, Магазин овощей и фруктов</li><li>Промышленное производство мяса — Тульский мясокомбинат</li></ul></details><h3>Две доли для каждой сети и категории</h3><p>Месячная цель в декабре = годовая потребность категории / 12 × доля всех точек сети в плане × доля закупок УМК в охваченных точках. Обе доли вводятся в процентах от 0 до 100. Модель предполагает одинаковое среднее потребление категории по точкам сети и ровный спрос в течение года. Результат — оценка продаж, по выбранным сетям.</p><h3>Откуда берётся старт</h3><p>Из 500 компаний листа Foodservice в план включены 486. Каждая исходная строка считается отдельной компанией, в том числе при совпадении названий. Годовая потребность в творожно-сливочных сырах, маскарпоне и моцарелле равна норме на одну точку (кг/мес.) × числу точек × 12. Категория «Моцарелла» включает обычную и чеддеризованную моцареллу. Если норма не указана, потребность не включается в итог. Нулевая норма даёт нулевую потребность. Ручная оценка в карточке заменяет исходную оценку. Если прогноз 2026 выше оценки или оценка отсутствует при положительном прогнозе, потребность равна прогнозу 2026. E — охват точек (АКБ / ОКБ). Прогноз 2026 — сумма столбца M «Наш объём по группе, т/год» из файла horeca_market_chains_products.xlsx по названиям сетей и категориям калькулятора. Группы соответствуют столбцу «Группа продуктов Новая» справочника категорий продуктов v0_14. Объёмы укрупнённых групп отчёта без однозначного соответствия учтены в «Прочее». Стартовый объём месяца равен 1/12 этого прогноза. Прирост за год равен плану 2027 минус прогноз 2026.</p><p>При положительном прогнозе категория по умолчанию действующая. Сеть считается действующей по рейтингу или при положительном прогнозе. Это допущение можно изменить по каждой категории в карточке клиента.</p><h3>Годовой план и декабрь</h3><p>Для сети и категории с положительным прогнозом 2026 автоматический план 2027 равен прогнозу и распределяется равномерно по месяцам. Для позиций без положительного прогноза применяются цели сценария. У действующей категории целевой объём применяется с выбранного месяца (по умолчанию с января). Для новой сети или категории январь даёт 1/12 декабрьского объёма, февраль — 2/12, декабрь — 12/12. Для новой сети применяется вероятность сделки. Годовой план — сумма месяцев.</p><p>Например, новая сеть с потребностью 120 т/год при охвате 20% точек, доле 50% и вероятности 100% выйдет на 1 т в декабре и даст 6,5 т за год.</p><h3>Уровни настройки</h3><p>Каждый процент наследуется отдельно. Приоритет: карточка сети и категории, специализация, категория продукции, общая цель, исходное значение. Ручной годовой план имеет приоритет над прогнозом и сценарием. Для позиций без положительного прогноза 2026 ручной прирост имеет приоритет над модельным. Чтобы считать только по долям, оставьте его пустым. Фильтры задают состав отчёта, а флажок под ними ограничивает применение общих целей выбранным отбором. Покрытие потребности планом равно годовому плану / годовой потребности этого отбора.</p>'+mapping);
 }
 function files(){dialog('Файлы','Данные и настройки','<div class="menuitems">'+btn('xlsx','Скачать Excel (.xlsx)','primary')+btn('summaryXlsx','Сводный план (.xlsx)','primary')+btn('csv','Скачать клиентский план · CSV')+btn('json','Скачать настройки сценария · JSON')+btn('import','Загрузить настройки сценария · JSON')+'</div><p class="subtle" style="margin-top:12px">В CSV — выбранные категории по клиентам из отбора, помесячный план и годовой итог в т. JSON переносит настройки, своих клиентов и цели покрытия между копиями этой модели.</p>','',true);}
 function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
 function exportCsv(){
  const h=['ID','Сеть','Специализация','Регион','Вид потребности','Тип клиента','Категория','АКБ, точки','ОКБ, точки','Стартовый охват, %','Плановый охват, %','Доля потребности точек, %','Вероятность, %','Источник прогноза 2026','Прогноз 2026, т','Потребность, кг/год','Органика, т','Доля в действующих клиентах, т','Прирост новой категорией, т','Новые клиенты, т',...months.slice(0,11).map(m=>m+' 2027, т'),'План 2027, т','Прирост к прогнозу 2026, т'];
- const rows=[h];for(const {c} of report.rows){for(const k of S.selected){if(!lineFits(c,k))continue;const a=modelLine(c,k,true,isActive(c)),knownDemand=S.ov[c.id]?.c?.[k]?.d??c.d[k];
+ const rows=[h];for(const {c} of report.rows){for(const k of S.selected){if(!lineFits(c,k))continue;const a=modelLine(c,k,true,isActive(c)),knownDemand=monthlyDemand(c,k);
  rows.push([c.id,c.n,c.market,c.region,sourceLabel(c,k),c.type==='pool'?'Без распределения':isActive(c)?'Действующий':'Новый',categories[k],c.activeOutlets??0,c.outlets??'',(c.ratio??0)*100,(c.outlets?pointPlan(c,k,true,isActive(c))[11]*100/c.outlets:''),targetFor(c,k,true).depth,isActive(c)?100:(S.ov[c.id]?.win??S.win),basis(c,k).source,a.b,knownDemand==null?'':knownDemand*12000,...mixKeys.map(x=>a[x]),...a.m.slice(0,11),a.plan,a.plan-a.b]);}}
  const cell=v=>{if(typeof v==='number')return (Math.round(v*1e6)/1e6).toString().replace('.',',');let s=String(v);if(/^[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
  download('План_B2B_2027.csv','\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8');toast('План выгружен в CSV');}
@@ -783,12 +869,17 @@ function updateGeneral(x,commit){
 }
 document.addEventListener('input',e=>{
  const x=e.target,d=x.dataset;if(d.general)updateGeneral(x,false);
+ if(x.closest?.('.client-card')){
+  if(d.volume!==undefined)d.planMode=x.value===''&&!x.validity.badInput?'auto':'manual';
+  refreshClientPlan(x);
+ }
  if(x.id==='qclient'){search=x.value;page=0;renderResult();const q=$('#qclient');q.focus();q.setSelectionRange(q.value.length,q.value.length);}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){const menu=e.target.closest?.('#filters details[open]');if(menu){menu.open=false;menu.querySelector('summary').focus();}}
 });
 document.addEventListener('change',e=>{
  const x=e.target,d=x.dataset;
+ if(x.closest?.('.client-card'))refreshClientPlan();
  if(d.choice||d.all){
   const menu=x.closest('[data-menu]'),key=menu.dataset.menu,boxes=[...menu.querySelectorAll('[data-choice]')],allBox=menu.querySelector('[data-all]');
   const picked=d.all?[]:boxes.filter(box=>box.checked).map(box=>box.value);
@@ -875,7 +966,7 @@ function excelTable(key){
    for(const k of S.selected){
     if(!lineFits(c,k))continue;
     const line=modelLine(c,k,true,active);
-    const known=S.ov[c.id]?.c?.[k]?.d??c.d[k];
+    const known=monthlyDemand(c,k);
     const reach=line.d||line.b||line.plan?pointPlan(c,k,true,active)[11]:0;
     rows.push([c.n,categories[k],c.region,district(c.region),c.market,active?'Действующий':'Новый',known==null?null:line.d,line.b,line.plan,line.plan-line.b,c.activeOutlets??0,c.outlets??null,c.outlets==null?null:reach]);
    }
