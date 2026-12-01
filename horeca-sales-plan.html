@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- При каждом изменении HTML увеличивайте версию редакции на 0.01 в имени файла, заголовке вкладки и шапке. -->
-<title>План прямых продаж сетевой HoReCa · 2027 · v0.31</title>
+<title>План прямых продаж сетевой HoReCa · 2027 · v0.32</title>
 <style>
 :root{--forest:#163881;--pine:#2a4fa0;--mint:#eef2f8;--lime:#a5f018;--ink:#181818;--muted:#596271;--line:#d2dcee;--paper:#fff;--bg:#ffffff;--soft:#eef2f8;--accent:#2a4fa0;--warm:#8b9cc0;--red:#ad483a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Inter","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit}button,select,input[type=checkbox],input[type=range]{cursor:pointer}button{color:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #4278d1;outline-offset:3px}button{border:1px solid var(--line);background:white;padding:8px 12px;border-radius:7px;font-weight:550}button:hover{border-color:#8b9cc0;background:#eef2f8}.topbar{background:var(--forest);color:white}.topinner,.page{max-width:1570px;margin:auto}.topinner{padding:12px 3%;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand,.inline,.actions,.split,.seg,.tags,.toolrow,.tabs{display:flex;align-items:center;gap:9px}.brand{font-size:15px;font-weight:650;letter-spacing:.015em}.brand b{display:grid;place-items:center;background:var(--lime);color:var(--forest);width:32px;height:32px;border-radius:8px}.brand small{border-left:1px solid #cdd6e6;padding-left:12px;margin-left:3px;font-size:13px;font-weight:400;color:#606978}.icon{width:18px;height:18px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.brand b .icon{width:23px;height:23px}.topbar button{border-color:#b7c6e0;background:transparent;color:#ffffff}.topbar button:hover{background:#2a4fa0}.page{padding:25px 3% 40px}.headline{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:21px}.eyebrow{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase}.headline h1{font-size:clamp(32px,3.2vw,48px);letter-spacing:-.055em;line-height:1.08;margin:5px 0 7px}.headline p,.sectionhead p,.desc{margin:0;color:var(--muted);font-size:13px}.actions{flex-wrap:wrap}.primary{background:var(--forest);color:white;border-color:var(--forest)}.primary:hover{background:var(--pine);border-color:var(--pine)}.withicon{display:inline-flex;align-items:center;justify-content:center;gap:7px}.withicon .icon{width:16px;height:16px}.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}.kpi{border:1px solid var(--line);border-radius:12px;background:white;padding:16px 19px;min-width:0}.kpi.feature{background:var(--forest);color:white;border-color:var(--forest)}.kpi .label{font-size:13px;font-weight:550}.kpi .number{display:block;font-size:clamp(23px,2.25vw,37px);letter-spacing:-.045em;line-height:1.2;margin:8px 0 4px;font-weight:650}.kpi small{font-size:12px;color:var(--muted)}.kpi.feature small{color:var(--mint)}.kpi.feature .number{color:var(--lime)}
@@ -72,7 +72,7 @@ dialog:has(.client-card){width:1320px;max-width:calc(100vw - 24px)}
 <body>
 <header class="topbar"><div class="topinner"><div class="brand"><b aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 18V9l6-4v7l6-4v5l6-4v9zM7 18v-2m5 2v-2m5 2v-2"/></svg></b>УМК <small>Коммерческое планирование</small></div><button data-action="help">Как считается план</button></div></header>
 <main class="page">
-<div class="headline"><div><div class="eyebrow">Сетевое общественное питание · 2027 · Версия <span id="fileVersion">0.31</span></div><h1>План прямых продаж сетевой HoReCa</h1><p>12 групп продукции</p></div><div class="actions"><button data-action="add">＋ Добавить клиента</button><button class="primary" data-action="xlsx">Скачать Excel&nbsp; ↓</button><button class="primary" data-action="summaryXlsx">Сводный план&nbsp; ↓</button></div></div>
+<div class="headline"><div><div class="eyebrow">Сетевое общественное питание · 2027 · Версия <span id="fileVersion">0.32</span></div><h1>План прямых продаж сетевой HoReCa</h1><p>12 групп продукции</p></div><div class="actions"><button data-action="add">＋ Добавить клиента</button><button data-action="publish">Сохранить для всех</button><button class="primary" data-action="xlsx">Скачать Excel&nbsp; ↓</button><button class="primary" data-action="summaryXlsx">Сводный план&nbsp; ↓</button></div></div>
 <div id="kpis" class="kpis"></div>
 <div class="scenario panel"><div class="inline"><b>Сценарий</b><div class="seg" id="presets"></div></div><div class="inline"><span class="subtle">Годовой и помесячный план</span>
 <span class="chip">т</span></div></div>
@@ -266,12 +266,9 @@ function district(region){
  const r=region.toLowerCase().replace(/^г\.\s*/,'');
  return districtLabels.find(([v])=>r===v||r.startsWith(v+' ')||r===('республика '+v)||r.startsWith('республика '+v+' '))?.[1]||'ФО не определён';
 }
-const sharedMode=location.hostname==='alexkes.github.io'&&location.pathname.startsWith('/UMK/');
-const sharedEndpoint='https://api.github.com/repos/AlexKes/UMK/contents/horeca-sales-plan.json';
-let sharedBusy=false,sharedSnapshot=null;
 const scenarioKey='umk.foodservice.named.2027.1';
 let scenarios=new Map();
-try{if(!sharedMode)scenarios=new Map(JSON.parse(localStorage.getItem(scenarioKey)||'[]'));}catch{}
+try{scenarios=new Map(JSON.parse(localStorage.getItem(scenarioKey)||'[]'));}catch{}
 const tabs={cat:'Категории',clients:'Клиенты',geo:'Регионы',fo:'ФО',segments:'Специализации',monthly:'По месяцам',opps:'Возможности'};
 const fmt=(v,d=0)=>Number(v).toLocaleString('ru-RU',{minimumFractionDigits:Math.min(d,1),maximumFractionDigits:Math.min(d,1)});
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -431,14 +428,20 @@ function validate(v){
 }
 function marketName(value){return /^Бургерные\s*\(не сетевые\)$/i.test(value)?'Бургерные':value;}
 function manualClient(id,n,region,market,active,outlets=null,activeOutlets=null){return {id,n,outlets,activeOutlets,ratio:outlets?(activeOutlets??0)/outlets:0,region:regionName(region)||'Не указано',loc:region,market:marketName(market)||'Не указан',group:'',status:'',type:'user',active,d:estimatedDemand(marketName(market),outlets),b:{},raw:null,sales:[],src:'Введено вручную'};}
-function persist(){if(sharedMode){storageInfo();return;}try{localStorage.setItem(storeKey,JSON.stringify(S));storageOK=true;}catch(e){storageOK=false;}storageInfo();}
+function persist(){try{localStorage.setItem(storeKey,JSON.stringify(S));storageOK=true;}catch(e){storageOK=false;}storageInfo();}
 function storageInfo(){
- if(sharedMode){
-  const message=sharedBusy?'Обмен с GitHub…':sharedSnapshot===null?'Общий план не загружен. Обновите страницу.':snapshotShared()===sharedSnapshot?'Открыт общий план из GitHub':'Изменения действуют до обновления страницы';
-  $('#storeState').textContent=message;
-  return;
+ const el=$('#storeState');if(!el)return;
+ if(!storageOK){el.textContent='Для сохранения правок скачайте настройки сценария в JSON.';return;}
+ const dirty=hasUnsavedSharedChanges();
+ if(sharedMeta?.updatedAt){
+  const who=sharedMeta.updatedBy?', '+sharedMeta.updatedBy:'';
+  el.textContent='Общий план от '+fmtDateTime(sharedMeta.updatedAt)+who+(dirty?' · есть неопубликованные правки':' · актуален');
+ }else if(sharedMeta?.revision){
+  el.textContent='Загружен общий план'+(dirty?' · есть неопубликованные правки':' · актуален');
+ }else{
+  el.textContent=dirty?'Черновик сохранён в браузере (не опубликован для всех).':'Черновик сохранён в браузере.';
  }
- $('#storeState').textContent=storageOK?'Настройки сохраняются в этом браузере':'Для сохранения скачайте сценарий в JSON';}
+}
 function isActive(c){return c.active||ids.some(k=>c.b[k]>0);}
 function basis(c,k,settings=S.ov[c.id]){
  if(c.forecast2026!=null)return {annual:c.forecast2026[k]??0,source:'Прогноз 2026 из Excel'};
@@ -832,7 +835,7 @@ function help(){
 
  dialog('Методика','Как считается план','<h3>Покрытие ОКБ</h3><p>Факт — суммарная АКБ / суммарная ОКБ в отборе. План — целевое число охваченных точек / та же ОКБ. Число точек сети равно ОКБ × её плановая доля охвата. По категориям принимаем, что меньший набор точек входит в больший, и используем максимальный охват сети. В итогах расчёт ведётся без промежуточного округления. План охвата — цель до поправки на вероятность сделки и долю закупок. В календаре показан охват месяца, в остальных отчётах — декабря.</p><h3>Точки и центры принятия решений</h3><p>ОКБ — число всех точек сети, АКБ — число активных точек УМК из рейтинга. Для новой сети без активных точек АКБ равна нулю. Счётчики показывают исходный состав отбора. Один ЦПР соответствует одной компании. При сложении категорий сеть и её точки считаются один раз. Число ЦПР не зависит от того, заполнен ли регион. Для календаря состав отбора одинаков во всех месяцах.</p><p>Москва включена в Московскую область, Санкт-Петербург — в Ленинградскую область, Севастополь — в группу «Республика Крым». Это коммерческая группировка. Строки без географии включены в общий итог и показаны отдельно в региональном отчёте.</p><details><summary>Исключённые из базы форматы и компании</summary><ul><li>Кофейные автоматы и кофейни самообслуживания — Кофейный автомат, Автомат по продаже кофе, Кофейня самообслуживания, Lifehacker, Lifehacker coffee, Take&wake, Take&Wake Coffee, KofeLift</li><li>Агрегаторы доставки — Delivery Club, Chibbis.ru</li><li>Специализированная продуктовая розница — Рыбный магазин, Магазин овощей и фруктов</li><li>Промышленное производство мяса — Тульский мясокомбинат</li></ul></details><h3>Две доли для каждой сети и категории</h3><p>Месячная цель в декабре = годовая потребность категории / 12 × доля всех точек сети в плане × доля закупок УМК в охваченных точках. Обе доли вводятся в процентах от 0 до 100. Модель предполагает одинаковое среднее потребление категории по точкам сети и ровный спрос в течение года. Результат — оценка продаж, по выбранным сетям.</p><h3>Откуда берётся старт</h3><p>Из 500 компаний листа Foodservice в план включены 486. Каждая исходная строка считается отдельной компанией, в том числе при совпадении названий. Годовая потребность в творожно-сливочных сырах, маскарпоне и моцарелле равна норме на одну точку (кг/мес.) × числу точек × 12. Категория «Моцарелла» включает обычную и чеддеризованную моцареллу. Если норма не указана, потребность не включается в итог. Нулевая норма даёт нулевую потребность. Ручная оценка в карточке заменяет исходную оценку. Если прогноз 2026 выше оценки или оценка отсутствует при положительном прогнозе, потребность равна прогнозу 2026. E — охват точек (АКБ / ОКБ). Прогноз 2026 — сумма столбца M «Наш объём по группе, т/год» из файла horeca_market_chains_products.xlsx по названиям сетей и категориям калькулятора. Группы соответствуют столбцу «Группа продуктов Новая» справочника категорий продуктов v0_14. Объёмы укрупнённых групп отчёта без однозначного соответствия учтены в «Прочее». Стартовый объём месяца равен 1/12 этого прогноза. Прирост за год равен плану 2027 минус прогноз 2026.</p><p>При положительном прогнозе категория по умолчанию действующая. Сеть считается действующей по рейтингу или при положительном прогнозе. Это допущение можно изменить по каждой категории в карточке клиента.</p><h3>Годовой план и декабрь</h3><p>Для сети и категории с положительным прогнозом 2026 автоматический план 2027 равен прогнозу и распределяется равномерно по месяцам. Для позиций без положительного прогноза применяются цели сценария. У действующей категории целевой объём применяется с выбранного месяца (по умолчанию с января). Для новой сети или категории январь даёт 1/12 декабрьского объёма, февраль — 2/12, декабрь — 12/12. Для новой сети применяется вероятность сделки. Годовой план — сумма месяцев.</p><p>Например, новая сеть с потребностью 120 т/год при охвате 20% точек, доле 50% и вероятности 100% выйдет на 1 т в декабре и даст 6,5 т за год.</p><h3>Уровни настройки</h3><p>Каждый процент наследуется отдельно. Приоритет: карточка сети и категории, специализация, категория продукции, общая цель, исходное значение. Ручной годовой план имеет приоритет над прогнозом и сценарием. Для позиций без положительного прогноза 2026 ручной прирост имеет приоритет над модельным. Чтобы считать только по долям, оставьте его пустым. Фильтры задают состав отчёта, а флажок под ними ограничивает применение общих целей выбранным отбором. Покрытие потребности планом равно годовому плану / годовой потребности этого отбора.</p>'+mapping);
 }
-function files(){dialog('Файлы','Данные и настройки','<div class="menuitems">'+btn('xlsx','Скачать Excel (.xlsx)','primary')+btn('summaryXlsx','Сводный план (.xlsx)','primary')+btn('csv','Скачать клиентский план · CSV')+btn('json','Скачать настройки сценария · JSON')+btn('import','Загрузить настройки сценария · JSON')+'</div><p class="subtle" style="margin-top:12px">В CSV — выбранные категории по клиентам из отбора, помесячный план и годовой итог в т. JSON переносит настройки, своих клиентов и цели покрытия между копиями этой модели.</p>','',true);}
+function files(){dialog('Файлы','Данные и настройки','<div class="menuitems">'+btn('publish','Опубликовать для всех (GitHub)','primary')+btn('xlsx','Скачать Excel (.xlsx)','primary')+btn('summaryXlsx','Сводный план (.xlsx)','primary')+btn('csv','Скачать клиентский план · CSV')+btn('json','Скачать настройки сценария · JSON')+btn('import','Загрузить настройки сценария · JSON')+'</div><p class="subtle" style="margin-top:12px">В CSV — выбранные категории по клиентам из отбора, помесячный план и годовой итог в т. JSON переносит настройки, своих клиентов и цели покрытия между копиями этой модели.</p>','',true);}
 function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
 function exportCsv(){
  const h=['ID','Сеть','Специализация','Регион','Вид потребности','Тип клиента','Категория','ОКБ, точки','АКБ, точки','Стартовый охват, %','Плановый охват, %','Доля потребности точек, %','Вероятность, %','Источник прогноза 2026','Прогноз 2026, т','Потребность, кг/год','Органика, т','Доля в действующих клиентах, т','Прирост новой категорией, т','Новые клиенты, т',...months.slice(0,11).map(m=>m+' 2027, т'),'План 2027, т','Прирост к прогнозу 2026, т'];
@@ -853,7 +856,7 @@ function storeNamed(){
  if(!name||['Свой','Без изменений'].includes(name))throw Error('Введите собственное название.');
  if(scenarios.has(name))throw Error('Это название уже занято. Введите новое.');
  const next=new Map(scenarios);next.set(name,{...clone(S),preset:name});
- try{if(!sharedMode)localStorage.setItem(scenarioKey,JSON.stringify([...next]));}catch{throw Error('Сохранить сценарий в браузере не удалось.');}
+ try{localStorage.setItem(scenarioKey,JSON.stringify([...next]));}catch{throw Error('Сохранить сценарий в браузере не удалось.');}
  scenarios=next;S.preset=name;done();
 }
 function loadNamed(name){if(!scenarios.has(name))return;S=validate(scenarios.get(name));S.preset=name;page=0;changed();}
@@ -865,7 +868,8 @@ document.addEventListener('click',e=>{
  if(d.sort){sort={key:d.sort,asc:sort.key===d.sort?!sort.asc:d.sort==='name'};page=0;renderResult();return;}
  if(d.page){page+=Number(d.page);renderResult();return;}if(d.client){clientDialog(d.client);return;}if(d.assort){assortDialog();return;}
 
- const actions={catTargets,saveCats,saveNamed:nameDialog,storeNamed,close:()=>$('#dialog').close(),help,files,add:addDialog,create:addClient,products:marketDialog,assort:assortDialog,saveAssort,saveProducts,saveClient,
+ const actions={publish:publishDialog,doPublish:()=>publishToGitHub(false),forcePublish:()=>publishToGitHub(true),pullShared:pullFromGitHub,applyPendingShared:applyPendingSharedPlan,forgetToken:forgetGitHubToken,
+ catTargets,saveCats,saveNamed:nameDialog,storeNamed,close:()=>$('#dialog').close(),help,files,add:addDialog,create:addClient,products:marketDialog,assort:assortDialog,saveAssort,saveProducts,saveClient,
  clearFilters:()=>{S.filter=initial().filter;S.selected=[...ids];page=0;changed();},xlsx:()=>exportExcel(false),summaryXlsx:()=>exportExcel(true),csv:exportCsv,json:()=>download('Сценарий_B2B_2027.json',JSON.stringify(S,null,2),'application/json'),
  import:()=>{$('#importFile').value='';$('#importFile').click();},applyImport:()=>{if(!pendingImport)return;S=pendingImport;pendingImport=null;done();toast('Сценарий загружен');},
  };
@@ -914,34 +918,229 @@ $('#importFile').addEventListener('change',async e=>{const f=e.target.files[0];i
  dialog('Сценарий','Применить настройки из файла?','<p>Настройки из '+esc(f.name)+' заменят текущий сценарий.</p>',btn('close','Отмена')+btn('applyImport','Применить','primary'),true);
 }catch(err){dialog('Импорт','Не удалось прочитать сценарий','<p>'+esc(err.message)+'</p>','',true);}});
 $('#railhead').addEventListener('click',()=>$('#rail').classList.toggle('mobilefold'));
-function snapshotShared(){
- return JSON.stringify({plan:S,scenarios:[...scenarios]});
+let pendingSharedPlan=null;
+const GH_DEFAULTS={owner:'AlexKes',repo:'UMK',path:'horeca-sales-plan.json'};
+const ghCfgKey='umk.horeca.gh.cfg.2027', ghTokenKey='umk.b2b.gh.token.2027', sharedMetaKey='umk.horeca.shared.meta.2027';
+let sharedMeta=null;
+try{sharedMeta=JSON.parse(localStorage.getItem(sharedMetaKey)||'null');}catch{sharedMeta=null;}
+function getGhCfg(){
+ try{return {...GH_DEFAULTS,...JSON.parse(localStorage.getItem(ghCfgKey)||'{}')};}catch{return {...GH_DEFAULTS};}
 }
-async function loadShared(){
- const before=snapshotShared();
- sharedBusy=true;storageInfo();
+function fmtDateTime(iso){
+ try{return new Date(iso).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}catch{return String(iso||'');}
+}
+function shareableState(st){
+ const c=clone(st);
+ c.filter=initial().filter;
+ c.selected=[...ids];
+ c.scope=false;
+ return c;
+}
+function shareableDigest(st,scMap){
+ return JSON.stringify({plan:shareableState(st),scenarios:[...scMap].map(([k,v])=>[k,shareableState(v)])});
+}
+function hasUnsavedSharedChanges(){
+ const cur=shareableDigest(S,scenarios);
+ const base=sharedMeta?.baseline??shareableDigest(initial(),new Map());
+ return cur!==base;
+}
+function utf8ToBase64(str){
+ const bytes=new TextEncoder().encode(str);
+ let bin='';
+ for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+ return btoa(bin);
+}
+function base64ToUtf8(b64){
+ const bin=atob(String(b64||'').replace(/\s+/g,''));
+ const bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ return new TextDecoder().decode(bytes);
+}
+function extractRemotePlan(payload){
+ if(!isObj(payload))throw Error('Неверный формат файла общего плана.');
+ if(own(payload,'plan'))return payload.plan;
+ if(own(payload,'state'))return payload.state;
+ throw Error('В файле общего плана нет данных плана.');
+}
+function applySharedPayload(payload,preserveView=true){
+ const rawPlan=extractRemotePlan(payload);
+ const scList=Array.isArray(payload.scenarios)?payload.scenarios:[];
+ const prevScenarios=scenarios;
  try{
-  const response=await fetch(sharedEndpoint+'?ref=main',{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
-  if(!response.ok)throw Error('GitHub вернул ошибку '+response.status);
-  const file=await response.json();
-  if(typeof file.sha!=='string'||file.encoding!=='base64')throw Error('Не удалось прочитать файл общего плана');
-  const bytes=Uint8Array.from(atob(file.content),c=>c.charCodeAt(0));
-  const data=JSON.parse(new TextDecoder().decode(bytes));
-  if(snapshotShared()!==before)throw Error('Обновите страницу перед редактированием общего плана');
-  const nextScenarios=new Map(data.scenarios);
-  const previousScenarios=scenarios;
-  scenarios=nextScenarios;
-  try{S=data.plan===null?initial():validate(data.plan);}
-  catch(error){scenarios=previousScenarios;throw error;}
-  sharedSnapshot=snapshotShared();render();
- }catch(error){toast(error.message);}
- finally{sharedBusy=false;storageInfo();}
+  scenarios=new Map(scList.map(([k,v])=>[k,{...validate(v),preset:k}]));
+  const next=rawPlan===null?initial():validate(rawPlan);
+  if(preserveView){next.filter=clone(S.filter);next.selected=[...S.selected];next.scope=S.scope;}
+  S=next;
+ }catch(e){scenarios=prevScenarios;throw e;}
+ try{
+  localStorage.setItem(storeKey,JSON.stringify(S));
+  localStorage.setItem(scenarioKey,JSON.stringify([...scenarios]));
+  sharedMeta={revision:Number(payload.revision)||1,updatedAt:payload.updatedAt||'',updatedBy:payload.updatedBy||'',comment:payload.comment||'',baseline:shareableDigest(S,scenarios)};
+  localStorage.setItem(sharedMetaKey,JSON.stringify(sharedMeta));
+  storageOK=true;
+ }catch{storageOK=false;}
+ render();
 }
-if(!sharedMode){
- try{const saved=localStorage.getItem(storeKey);if(saved)S=validate(JSON.parse(saved));}catch(e){storageOK=false;}
+function applyPendingSharedPlan(){
+ if(!pendingSharedPlan)return;
+ const p=pendingSharedPlan;pendingSharedPlan=null;
+ applySharedPayload(p,true);
+ $('#dialog').close();
+ toast('Загружена новая версия общего плана');
 }
+async function loadSharedPlanOnBoot(){
+ if(!/^https?:$/.test(location.protocol))return;
+ const cfg=getGhCfg();
+ try{
+  const res=await fetch('./'+cfg.path+'?t='+Date.now(),{cache:'no-store'});
+  if(!res.ok)return;
+  const payload=await res.json();
+  if(!isObj(payload)||(!own(payload,'plan')&&!own(payload,'state')))return;
+  const remoteRev=Number(payload.revision)||1, localRev=Number(sharedMeta?.revision)||0;
+  if(remoteRev<=localRev)return;
+  if(!hasUnsavedSharedChanges()){
+   applySharedPayload(payload,true);
+   toast('Загружен общий план'+(payload.updatedBy?' ('+payload.updatedBy+')':''));
+  }else{
+   pendingSharedPlan=payload;
+   const when=payload.updatedAt?' от <b>'+esc(fmtDateTime(payload.updatedAt))+'</b>':'';
+   const info='На сервере опубликован более свежий план'+when+(payload.updatedBy?' ('+esc(payload.updatedBy)+')':'')+'.'+(payload.comment?'<br>Комментарий: «'+esc(payload.comment)+'».':'');
+   dialog('Общий план','Доступна новая версия','<p>'+info+'</p><p>У вас в браузере есть неопубликованные правки. Загрузить новую версию (ваши локальные правки будут заменены) или оставить ваш черновик?</p>',btn('close','Оставить мой черновик')+btn('applyPendingShared','Загрузить новую версию','primary'),true);
+  }
+ }catch{}
+}
+function publishDialog(){
+ const cfg=getGhCfg();
+ let savedToken='';
+ try{savedToken=localStorage.getItem(ghTokenKey)||'';}catch{}
+ const status=sharedMeta?.updatedAt
+  ?'Последняя публикация: <b>'+esc(fmtDateTime(sharedMeta.updatedAt))+'</b>'+(sharedMeta.updatedBy?' · '+esc(sharedMeta.updatedBy):'')+(sharedMeta.comment?' · «'+esc(sharedMeta.comment)+'»':'')
+  :sharedMeta?.revision?'Загружена общая версия плана из GitHub.'
+  :'Общий файл ещё не загружался или не публиковался.';
+ const body='<div class="note">'+status+(hasUnsavedSharedChanges()?'<br><b>Есть неопубликованные изменения.</b>':'<br>Все изменения совпадают с последней сохранённой версией.')+'</div>'+
+  '<p style="margin-top:10px">Сохраняет все цели по сетям, добавленных клиентов, рычаги, цели по категориям/специализациям и сохранённые сценарии в файл <code>'+esc(cfg.path)+'</code> репозитория GitHub. Личные фильтры просмотра не перезаписываются.</p>'+
+  '<div class="formgrid">'+field('Ваше имя (для истории)','<input id="ghAuthor" maxlength="80" value="'+esc(cfg.author||'')+'" placeholder="Например, Алексей">')+field('Комментарий к правкам','<input id="ghComment" maxlength="140" placeholder="Например, Уточнены цели по HoReCa">')+'</div>'+
+  '<div class="formgrid">'+field('GitHub Personal Access Token','<input id="ghToken" type="password" autocomplete="off" value="'+esc(savedToken)+'" placeholder="github_pat_... или ghp_...">')+'</div>'+
+  '<div class="inline" style="justify-content:space-between;flex-wrap:wrap"><label class="checklabel"><input type="checkbox" id="ghRemember" '+(savedToken?'checked':'')+'>Запомнить токен в этом браузере</label>'+(savedToken?btn('forgetToken','Удалить сохранённый токен','bare'):'')+'</div>'+
+  '<details class="carddetails"><summary>Настройки репозитория GitHub</summary><div class="formgrid">'+
+  field('Владелец (Owner)','<input id="ghOwner" value="'+esc(cfg.owner)+'">')+
+  field('Репозиторий (Repo)','<input id="ghRepo" value="'+esc(cfg.repo)+'">')+
+  field('Файл данных','<input id="ghPath" value="'+esc(cfg.path)+'">')+
+  '</div></details>'+
+  '<p class="subtle">После публикации GitHub Pages обновит файл для всех пользователей примерно через 30–60 секунд.</p>';
+ const foot=btn('pullShared','Загрузить актуальный с GitHub')+btn('close','Отмена')+btn('forcePublish','Перезаписать поверх','tiny')+btn('doPublish','Опубликовать для всех','primary');
+ dialog('Синхронизация · GitHub','Сохранить план для всех',body,foot,true);
+ const fp=$('[data-action="forcePublish"]');if(fp)fp.hidden=true;
+}
+function forgetGitHubToken(){
+ try{localStorage.removeItem(ghTokenKey);}catch{}
+ if($('#ghToken'))$('#ghToken').value='';
+ if($('#ghRemember'))$('#ghRemember').checked=false;
+ toast('Токен удалён из браузера');
+}
+async function pullFromGitHub(){
+ const errEl=$('#derr');if(errEl)errEl.textContent='';
+ const pullBtn=$('[data-action="pullShared"]');
+ if(pullBtn)pullBtn.disabled=true;
+ try{
+  const cfg={
+   owner:($('#ghOwner')?.value||getGhCfg().owner).trim(),
+   repo:($('#ghRepo')?.value||getGhCfg().repo).trim(),
+   path:($('#ghPath')?.value||getGhCfg().path).trim()
+  };
+  let token=$('#ghToken')?.value.trim()||'';
+  if(!token){try{token=localStorage.getItem(ghTokenKey)||'';}catch{}}
+  let payload=null;
+  if(token){
+   const url='https://api.github.com/repos/'+encodeURIComponent(cfg.owner)+'/'+encodeURIComponent(cfg.repo)+'/contents/'+cfg.path.split('/').map(encodeURIComponent).join('/');
+   const res=await fetch(url,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},cache:'no-store'});
+   if(res.status===404)throw Error('Файл '+cfg.path+' ещё не создан в репозитории. Опубликуйте план первым.');
+   if(res.status===401)throw Error('Неверный или истёкший GitHub Token.');
+   if(!res.ok)throw Error('Не удалось прочитать файл из GitHub (код '+res.status+').');
+   const data=await res.json();
+   payload=JSON.parse(base64ToUtf8(data.content));
+  }else{
+   const res=await fetch('./'+cfg.path+'?t='+Date.now(),{cache:'no-store'});
+   if(res.status===404)throw Error('Файл '+cfg.path+' ещё не опубликован.');
+   if(!res.ok)throw Error('Не удалось загрузить файл '+cfg.path+' (код '+res.status+').');
+   payload=await res.json();
+  }
+  applySharedPayload(payload,true);
+  $('#dialog').close();
+  toast('Актуальный план загружен');
+ }catch(e){
+  if(errEl)errEl.textContent=e.message;else toast(e.message);
+ }finally{if(pullBtn)pullBtn.disabled=false;}
+}
+async function publishToGitHub(force=false){
+ const errEl=$('#derr');if(errEl)errEl.textContent='';
+ const pubBtn=$('[data-action="doPublish"]'), forceBtn=$('[data-action="forcePublish"]');
+ if(pubBtn)pubBtn.disabled=true;if(forceBtn)forceBtn.disabled=true;
+ try{
+  const owner=($('#ghOwner')?.value||'').trim(), repo=($('#ghRepo')?.value||'').trim(), path=($('#ghPath')?.value||'').trim();
+  const author=($('#ghAuthor')?.value||'').trim(), comment=($('#ghComment')?.value||'').trim();
+  const token=($('#ghToken')?.value||'').trim(), remember=$('#ghRemember')?.checked;
+  if(!owner||!repo||!path)throw Error('Укажите владельца, репозиторий и имя файла в настройках.');
+  if(!token)throw Error('Введите GitHub Personal Access Token.');
+  try{
+   localStorage.setItem(ghCfgKey,JSON.stringify({owner,repo,path,author}));
+   if(remember)localStorage.setItem(ghTokenKey,token);else localStorage.removeItem(ghTokenKey);
+  }catch{}
+  const url='https://api.github.com/repos/'+encodeURIComponent(owner)+'/'+encodeURIComponent(repo)+'/contents/'+path.split('/').map(encodeURIComponent).join('/');
+  const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
+  let sha=null;
+  const getRes=await fetch(url,{headers,cache:'no-store'});
+  if(getRes.status===200){
+   const remoteMeta=await getRes.json();
+   sha=remoteMeta.sha;
+   try{
+    const remote=JSON.parse(base64ToUtf8(remoteMeta.content));
+    const remoteRev=Number(remote?.revision)||0, localRev=Number(sharedMeta?.revision)||0;
+    if(!force&&remoteRev>localRev){
+     if(forceBtn)forceBtn.hidden=false;
+     throw Error('Пока вы редактировали, '+(remote.updatedBy||'другой пользователь')+' уже опубликовал(а) версию от '+fmtDateTime(remote.updatedAt)+'. Нажмите «Загрузить актуальный с GitHub» или «Перезаписать поверх».');
+    }
+   }catch(parseErr){if(parseErr.message.startsWith('Пока вы'))throw parseErr;}
+  }else if(getRes.status===401){
+   throw Error('Неверный или истёкший GitHub Personal Access Token.');
+  }else if(getRes.status===403){
+   throw Error('Нет прав доступа к репозиторию '+owner+'/'+repo+'. Проверьте права токена (Contents: Read and write).');
+  }else if(getRes.status!==404){
+   throw Error('Ошибка проверки файла в GitHub (код '+getRes.status+').');
+  }
+  const payload={
+   revision:Date.now(),
+   updatedAt:new Date().toISOString(),
+   updatedBy:author||'Пользователь',
+   comment,
+   plan:shareableState(S),
+   scenarios:[...scenarios].map(([k,v])=>[k,shareableState(v)])
+  };
+  const body={
+   message:'План HoReCa 2027: '+(comment||'обновление')+(author?' ('+author+')':''),
+   content:utf8ToBase64(JSON.stringify(payload,null,2))
+  };
+  if(sha)body.sha=sha;
+  const putRes=await fetch(url,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(putRes.status===401)throw Error('Неверный или истёкший GitHub Personal Access Token.');
+  if(putRes.status===403)throw Error('У токена нет прав на запись (нужно Contents: Read and write для '+owner+'/'+repo+').');
+  if(putRes.status===409)throw Error('Конфликт версий: файл изменился в момент сохранения. Повторите попытку.');
+  if(!putRes.ok){
+   let detail='';try{detail=(await putRes.json()).message||'';}catch{}
+   throw Error('Не удалось сохранить в GitHub (код '+putRes.status+(detail?': '+detail:'')+').');
+  }
+  sharedMeta={revision:payload.revision,updatedAt:payload.updatedAt,updatedBy:payload.updatedBy,comment:payload.comment,baseline:shareableDigest(S,scenarios)};
+  try{localStorage.setItem(sharedMetaKey,JSON.stringify(sharedMeta));}catch{}
+  storageInfo();
+  $('#dialog').close();
+  toast('План опубликован! Через 30–60 сек. изменения появятся у всех по ссылке.');
+ }catch(e){
+  if(errEl)errEl.textContent=e.message;else toast(e.message);
+ }finally{if(pubBtn)pubBtn.disabled=false;if(forceBtn)forceBtn.disabled=false;}
+}
+try{const saved=localStorage.getItem(storeKey);if(saved)S=validate(JSON.parse(saved));}catch(e){storageOK=false;}
 render();
-if(sharedMode)loadShared();
+loadSharedPlanOnBoot();
 
 function excelTable(key){
  if(key==='detail'){
