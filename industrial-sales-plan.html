@@ -366,7 +366,15 @@ function deltaTd(a){const v=a.plan-a.b;return '<td class="'+(v<0?'negative':v>0?
 function reportRows(view,order){
  const isClient=view==="clients"||view==="opps";
  let list=view==='cat'?Object.entries(report.byCat).map(([id,a])=>({id,name:categories[id],a})):isClient?report.rows.map(({c,a,productPlan})=>({id:c.id,name:c.n,c,a,productPlan})):[...(view==='geo'?report.byGeo:view==='fo'?report.byFo:report.byMarket)].map(([name,a])=>({name,a}));
- if(isClient){const q=search.trim().toLocaleLowerCase('ru');list=list.filter(r=>(!q||(r.name+' '+r.c.group+' '+r.c.id).toLocaleLowerCase('ru').includes(q))&&(!statusPick||S.ov[r.id])&&(view!=='opps'||gap(r.a)>1e-7));}
+ if(isClient){
+  const q=search.trim().toLocaleLowerCase('ru');
+  const isVkusVillSearch=/^\[?\s*вкус\s*вилл\s*\]?$/.test(q);
+  list=list.filter(r=>{
+   const matchesSearch=isVkusVillSearch?r.name.endsWith(' [ВкусВилл]'):
+    (!q||(r.name+' '+r.c.group+' '+r.c.id).toLocaleLowerCase('ru').includes(q));
+   return matchesSearch&&(!statusPick||S.ov[r.id])&&(view!=='opps'||gap(r.a)>1e-7);
+  });
+ }
  return sorted(list,order);
 }
 function renderResult(){
@@ -378,7 +386,7 @@ function renderResult(){
  }
  const isClient=view==='clients'||view==='opps';
  const list=reportRows(view,sort);
- const searchInput='<input aria-label="Поиск клиента" id="qclient" type="search" placeholder="Найти завод или группу" value="'+esc(search)+'">';
+ const searchInput='<input aria-label="Поиск клиента" id="qclient" type="search" placeholder="Имя клиента или ВкусВилл" value="'+esc(search)+'">';
  const count=list.length, per=25, paginated=isClient||view==='geo';if(!paginated)page=0;page=Math.max(0,Math.min(page,Math.ceil(count/per)-1));
  const renderRows=paginated?list.slice(page*per,(page+1)*per):list;
  const mainHead=tableHead('name',view==='cat'?'Категория продукции':isClient?'Завод':view==='geo'?'Регион':view==='fo'?'Федеральный округ':'Специализация');
