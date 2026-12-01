@@ -312,14 +312,14 @@ function calculate(){
    const selected=S.selected.includes(k);const hit=selected&&lineFits(c,k),z=modelLine(c,k,hit||!S.scope,active);marketPlan+=z.plan;if(!selected)continue;add(whole,z);if(hit){
     productPlan[k]=z.plan;visible=true;add(a,z);add(byCat[k],z);
     if(c.type!=='pool'){
-     byCat[k].okb++;
+     if(z.d>0){byCat[k].okb++;a.okb=1;}
      if(z.b>0){byCat[k].akb++;a.akb=1;}
     }
    }
   }
   if(c.type!=='pool')fullMarkets.set(c.market,(fullMarkets.get(c.market)||0)+marketPlan);
   add(all,whole);if(!visible)continue;
-  a.okb=Number(c.type!=='pool');add(total,a);rows.push({c,a,productPlan});for(const [map,key] of [[byGeo,c.region],[byFo,district(c.region)],[byMarket,c.market]]){if(!map.has(key))map.set(key,blank());add(map.get(key),a);}
+  add(total,a);rows.push({c,a,productPlan});for(const [map,key] of [[byGeo,c.region],[byFo,district(c.region)],[byMarket,c.market]]){if(!map.has(key))map.set(key,blank());add(map.get(key),a);}
  }
  return {all,total,byCat,fullMarkets,byGeo,byFo,byMarket,rows};
 }
@@ -415,7 +415,7 @@ function renderResult(){
  const subtitle=view==='opps'?'Потребность за вычетом годового плана, '+u:'Годовой объём, '+u;
  const controls=view==='cat'?btn('assort','Выбрать категории','tiny'):view==='segments'?btn('products','Цели по специализациям','tiny'):isClient?searchInput+'<label class="checklabel"><input id="onlyOwn" type="checkbox" '+(statusPick?'checked':'')+'>Свои цели</label>':'';
  let foot=paginated?'<div class="pages"><span>'+(count?(page*per+1)+'–'+Math.min((page+1)*per,count)+' из '+count:'0 строк')+'</span><div class="inline"><button data-page="-1" '+(page===0?'disabled':'')+'>Назад</button><button data-page="1" '+((page+1)*per>=count?'disabled':'')+'>Далее</button></div></div>':'';
- if(showBase)foot+='<p class="footnote">АКБ — клиенты с продажами за январь–сентябрь 2026 в выбранных категориях. ОКБ — все клиентские карточки в отборе, включая клиентов без продаж. На вкладке «Категории» АКБ считается отдельно по каждому продукту.</p>';
+ if(showBase)foot+='<p class="footnote">АКБ — клиенты с продажами за январь–сентябрь 2026 в выбранных категориях. ОКБ — клиенты с положительной потребностью хотя бы в одной выбранной категории. На вкладке «Категории» ОКБ и АКБ считаются отдельно по каждому продукту, а в строке «Итого» каждый клиент учитывается один раз.</p>';
  const targets=view==='segments'?marketTargetRows():[];
  if(targets.length){
   const sums=targets.reduce(([goal,plan,gap],[,t,v,g])=>[goal+t,plan+v,gap+g],[0,0,0]);
