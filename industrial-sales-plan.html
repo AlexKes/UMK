@@ -529,8 +529,20 @@ function saveClient(){
  if($('#clientWin')){const w=num($('#clientWin'),100);if(w!==null)o.win=w;}
  if(Object.keys(o.c).length||own(o,'win')||own(o,'m'))S.ov[c.id]=o;else delete S.ov[c.id];custom();done();
 }
-function addDialog(){dialog('Клиентский план','Добавить клиента','<div class="formgrid">'+field('Название завода или контрагента','<input id="newName" maxlength="220" required>')+'</div><div class="formgrid">'+field('Специализация','<input id="newMarket" list="markets"><datalist id="markets">'+[...new Set(clients.map(c=>c.market))].filter(x=>x!=='Без распределения').map(x=>opt(x,x)).join('')+'</datalist>')+field('Регион','<input id="newRegion" list="regions"><datalist id="regions">'+[...new Set(clients.map(c=>c.region))].filter(x=>x!=='Без распределения').map(x=>opt(x,x)).join('')+'</datalist>')+'</div><h3>Потребность, т/мес.</h3><div class="formgrid">'+ids.map(k=>field(categories[k],numInput(null,'id="newNeed-'+k+'"','неизвестна'))).join('')+'</div><label class="checklabel"><input type="checkbox" id="newActive">Уже работает с УМК</label>',btn('close','Отмена')+btn('create','Создать карточку','primary'),true);}
-function addClient(){const n=$('#newName').value.trim();if(!n)throw Error('Введите название клиента.');const id='u'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);const inputs={};for(const k of ids){const d=num($('#newNeed-'+k));if(d!==null)inputs[k]={d};}if(Object.keys(inputs).length)S.ov[id]={c:inputs};S.added.push(manualClient(id,n,$('#newRegion').value.trim(),$('#newMarket').value.trim(),$('#newActive').checked));persist();render();clientDialog(id);}
+function addDialog(){dialog('Клиентский план','Добавить клиента','<div class="formgrid">'+field('Название завода или контрагента','<input id="newName" maxlength="220" required>')+'</div><div class="formgrid">'+field('Специализация','<input id="newMarket" list="markets"><datalist id="markets">'+[...new Set(clients.map(c=>c.market))].filter(x=>x!=='Без распределения').map(x=>opt(x,x)).join('')+'</datalist>')+field('Регион','<input id="newRegion" list="regions"><datalist id="regions">'+[...new Set(clients.map(c=>c.region))].filter(x=>x!=='Без распределения').map(x=>opt(x,x)).join('')+'</datalist>')+'</div><h3>Потребность, т/год</h3><div class="formgrid">'+ids.map(k=>field(categories[k],numInput(null,'id="newNeed-'+k+'"','неизвестна'))).join('')+'</div><label class="checklabel"><input type="checkbox" id="newActive">Уже работает с УМК</label>',btn('close','Отмена')+btn('create','Создать карточку','primary'),true);}
+function addClient(){
+ const n=$('#newName').value.trim();
+ if(!n)throw Error('Введите название клиента.');
+ const id='u'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
+ const inputs={};
+ for(const k of ids){
+  const annualDemand=num($('#newNeed-'+k),12e11);
+  if(annualDemand!==null)inputs[k]={d:annualDemand/12};
+ }
+ if(Object.keys(inputs).length)S.ov[id]={c:inputs};
+ S.added.push(manualClient(id,n,$('#newRegion').value.trim(),$('#newMarket').value.trim(),$('#newActive').checked));
+ persist();render();clientDialog(id);
+}
 function allocationDialog(){
  const options=clients.filter(c=>c.type!=='pool').slice().sort((a,b)=>a.n.localeCompare(b.n,'ru')).map(c=>opt(c.id,c.n+' · '+c.region+' · '+c.id)).join('');
  const assigned=Object.entries(S.alloc).filter(([,v])=>v>0);
