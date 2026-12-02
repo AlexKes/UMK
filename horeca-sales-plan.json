@@ -1,8 +1,8 @@
 {
-  "revision": 1796115667420,
-  "updatedAt": "2026-12-01T09:01:07.420Z",
-  "updatedBy": "Александр",
-  "comment": "тест",
+  "revision": 1796219494064,
+  "updatedAt": "2026-12-02T13:51:34.064Z",
+  "updatedBy": "Пользователь",
+  "comment": "",
   "plan": {
     "version": 3,
     "assortment": 12,
@@ -47,6 +47,21 @@
           "mozz": {
             "points": 0,
             "depth": 0
+          }
+        }
+      },
+      "f294": {
+        "c": {
+          "mix": {
+            "d": 3,
+            "points": 100,
+            "depth": 100
+          },
+          "flavoured": {
+            "annualPlan": 136,
+            "d": 20,
+            "points": 100,
+            "depth": 100
           }
         }
       }
