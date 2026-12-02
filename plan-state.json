@@ -1,8 +1,8 @@
 {
-  "revision": 1796191916592,
-  "updatedAt": "2026-12-02T06:11:56.592Z",
-  "updatedBy": "Александр",
-  "comment": "",
+  "revision": 1796218980680,
+  "updatedAt": "2026-12-02T13:43:00.680Z",
+  "updatedBy": "Мария",
+  "comment": "ЦЧР внесен",
   "state": {
     "version": 8,
     "alloc": {},
@@ -52,6 +52,222 @@
           },
           "mozz": {
             "d": 54.166666666666664
+          }
+        }
+      },
+      "r302": {
+        "c": {
+          "mix": {
+            "d": 5,
+            "annualPlan": 60
+          }
+        }
+      },
+      "r37": {
+        "c": {
+          "cheeseFlavour": {
+            "d": 0.25,
+            "annualPlan": 3
+          }
+        }
+      },
+      "s10384": {
+        "c": {
+          "dry": {
+            "annualPlan": 0
+          }
+        }
+      },
+      "s10383": {
+        "c": {
+          "dry": {
+            "d": 25.488888888888887
+          }
+        }
+      },
+      "s10387": {
+        "c": {
+          "dry": {
+            "d": 25,
+            "annualPlan": 300
+          }
+        }
+      },
+      "s10303": {
+        "c": {
+          "dry": {
+            "d": 8,
+            "annualPlan": 0
+          }
+        }
+      },
+      "s10391": {
+        "c": {
+          "dry": {
+            "annualPlan": 0
+          }
+        }
+      },
+      "s10264": {
+        "c": {
+          "dry": {
+            "annualPlan": 150
+          }
+        }
+      },
+      "s10265": {
+        "c": {
+          "dry": {
+            "annualPlan": 700
+          }
+        }
+      },
+      "s313": {
+        "c": {
+          "dry": {
+            "annualPlan": 200
+          }
+        }
+      },
+      "s10382": {
+        "c": {
+          "dry": {
+            "annualPlan": 200
+          }
+        }
+      },
+      "s10267": {
+        "c": {
+          "dry": {
+            "annualPlan": 60
+          }
+        }
+      },
+      "s10304": {
+        "c": {
+          "dry": {
+            "annualPlan": 0
+          }
+        }
+      },
+      "s10327": {
+        "c": {
+          "dry": {
+            "annualPlan": 100
+          }
+        }
+      },
+      "s10389": {
+        "c": {
+          "dry": {
+            "annualPlan": 0
+          }
+        }
+      },
+      "r449": {
+        "c": {
+          "dry": {
+            "annualPlan": 50
+          }
+        }
+      },
+      "s10393": {
+        "c": {
+          "dry": {
+            "annualPlan": 60
+          }
+        }
+      },
+      "s10394": {
+        "c": {
+          "dry": {
+            "annualPlan": 60
+          }
+        }
+      },
+      "s10385": {
+        "c": {
+          "dry": {
+            "annualPlan": 60
+          }
+        }
+      },
+      "s10305": {
+        "c": {
+          "dry": {
+            "annualPlan": 0
+          }
+        }
+      },
+      "s10268": {
+        "c": {
+          "dry": {
+            "annualPlan": 700
+          }
+        }
+      },
+      "s10401": {
+        "c": {
+          "dry": {
+            "annualPlan": 50
+          }
+        }
+      },
+      "s10270": {
+        "c": {
+          "dry": {
+            "annualPlan": 50
+          }
+        }
+      },
+      "s10271": {
+        "c": {
+          "dry": {
+            "annualPlan": 0
+          }
+        }
+      },
+      "s10166": {
+        "c": {
+          "dry": {
+            "annualPlan": 0
+          }
+        }
+      },
+      "s10372": {
+        "c": {
+          "dry": {
+            "annualPlan": 0
+          }
+        }
+      },
+      "s10331": {
+        "c": {
+          "dry": {
+            "annualPlan": 120
+          }
+        }
+      },
+      "r142": {
+        "c": {
+          "curdProduct": {
+            "d": 3,
+            "annualPlan": 0
+          }
+        }
+      },
+      "r624": {
+        "c": {
+          "mozz": {
+            "annualPlan": 0
+          }
+        }
+      },
+      "r549": {
+        "c": {
+          "curdProduct": {
+            "d": 3,
+            "annualPlan": 36
           }
         }
       }
