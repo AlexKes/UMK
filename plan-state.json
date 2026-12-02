@@ -1,6 +1,6 @@
 {
-  "revision": 1796187308177,
-  "updatedAt": "2026-12-02T04:55:08.177Z",
+  "revision": 1796191916592,
+  "updatedAt": "2026-12-02T06:11:56.592Z",
   "updatedBy": "Александр",
   "comment": "",
   "state": {
@@ -41,7 +41,7 @@
       "r98": {
         "c": {
           "mix": {
-            "annualPlan": 24
+            "annualPlan": 0
           }
         }
       },
