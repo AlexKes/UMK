@@ -1,6 +1,6 @@
 {
-  "revision": 1796370140591,
-  "updatedAt": "2026-12-04T07:42:20.591Z",
+  "revision": 1796387378422,
+  "updatedAt": "2026-12-04T12:29:38.422Z",
   "updatedBy": "Мария",
   "comment": "",
   "state": {
@@ -461,6 +461,42 @@
           "mix": {
             "d": 20,
             "annualPlan": 240
+          }
+        }
+      },
+      "r270": {
+        "c": {
+          "mix": {
+            "d": 2.6666666666666665,
+            "annualPlan": 32
+          },
+          "mascarpone": {
+            "d": 0.4166666666666667,
+            "annualPlan": 5
+          },
+          "curd": {
+            "d": 4.166666666666667,
+            "annualPlan": 50
+          },
+          "pastryCurd": {
+            "d": 8.333333333333334,
+            "annualPlan": 100
+          },
+          "yogurt": {
+            "d": 0.16666666666666666,
+            "annualPlan": 2
+          },
+          "sourCream": {
+            "d": 0.008888888888888889,
+            "annualPlan": 0
+          }
+        }
+      },
+      "r221": {
+        "c": {
+          "curd": {
+            "d": 3.75,
+            "annualPlan": 45
           }
         }
       }
