@@ -1,6 +1,6 @@
 {
-  "revision": 1796360922935,
-  "updatedAt": "2026-12-04T05:08:42.935Z",
+  "revision": 1796370140591,
+  "updatedAt": "2026-12-04T07:42:20.591Z",
   "updatedBy": "Мария",
   "comment": "",
   "state": {
@@ -42,6 +42,9 @@
         "c": {
           "mix": {
             "annualPlan": 0
+          },
+          "mozz": {
+            "annualPlan": 1
           }
         }
       },
@@ -275,6 +278,189 @@
         "c": {
           "pastryCurd": {
             "annualPlan": 100
+          }
+        }
+      },
+      "r39": {
+        "c": {
+          "mix": {
+            "annualPlan": 80
+          },
+          "mascarpone": {
+            "d": 0.8333333333333334,
+            "annualPlan": 10
+          }
+        }
+      },
+      "r215": {
+        "c": {
+          "mix": {
+            "annualPlan": 200
+          }
+        }
+      },
+      "r123": {
+        "c": {
+          "mascarpone": {
+            "d": 0.5,
+            "annualPlan": 6
+          }
+        }
+      },
+      "r69": {
+        "c": {
+          "mix": {
+            "d": 15.833333333333334,
+            "annualPlan": 60
+          },
+          "mascarpone": {
+            "d": 0.4166666666666667,
+            "annualPlan": 5
+          }
+        }
+      },
+      "r331": {
+        "c": {
+          "mix": {
+            "d": 6.666666666666667,
+            "annualPlan": 80
+          },
+          "mascarpone": {
+            "d": 5,
+            "annualPlan": 60
+          }
+        }
+      },
+      "r31": {
+        "c": {
+          "mix": {
+            "d": 15,
+            "annualPlan": 180
+          },
+          "mozz": {
+            "d": 8.333333333333334,
+            "annualPlan": 10
+          }
+        }
+      },
+      "r217": {
+        "c": {
+          "mix": {
+            "d": 0.6666666666666666,
+            "annualPlan": 8
+          },
+          "mascarpone": {
+            "d": 0.25,
+            "annualPlan": 3
+          },
+          "curd": {
+            "d": 1.4177777777777778,
+            "annualPlan": 17
+          },
+          "curdProduct": {
+            "d": 6.666666666666667,
+            "annualPlan": 80
+          }
+        }
+      },
+      "r361": {
+        "c": {
+          "mix": {
+            "annualPlan": 10
+          }
+        }
+      },
+      "s62": {
+        "c": {
+          "mix": {
+            "d": 0.5833333333333334,
+            "annualPlan": 7
+          }
+        }
+      },
+      "r590": {
+        "c": {
+          "mix": {
+            "d": 1.6666666666666667,
+            "annualPlan": 20
+          }
+        }
+      },
+      "r258": {
+        "c": {
+          "sourCream": {
+            "d": 0.8333333333333334,
+            "annualPlan": 10
+          }
+        }
+      },
+      "r688": {
+        "c": {
+          "mix": {
+            "d": 2.0833333333333335,
+            "annualPlan": 25
+          }
+        }
+      },
+      "r164": {
+        "c": {
+          "mix": {
+            "d": 1.6666666666666667,
+            "annualPlan": 20
+          }
+        }
+      },
+      "r643": {
+        "c": {
+          "curd": {
+            "annualPlan": 0
+          }
+        }
+      },
+      "s10007": {
+        "c": {
+          "pastryCurd": {
+            "annualPlan": 0
+          }
+        }
+      },
+      "r22": {
+        "c": {
+          "mix": {
+            "annualPlan": 120
+          },
+          "curd": {
+            "annualPlan": 0
+          }
+        }
+      },
+      "r530": {
+        "c": {
+          "mix": {
+            "annualPlan": 27
+          }
+        }
+      },
+      "r657": {
+        "c": {
+          "mix": {
+            "d": 0.8333333333333334,
+            "annualPlan": 10
+          }
+        }
+      },
+      "r54": {
+        "c": {
+          "pastryCurd": {
+            "annualPlan": 0
+          }
+        }
+      },
+      "r336": {
+        "c": {
+          "mix": {
+            "d": 20,
+            "annualPlan": 240
           }
         }
       }
