@@ -1,8 +1,8 @@
 {
-  "revision": 1796306542352,
-  "updatedAt": "2026-12-03T14:02:22.352Z",
-  "updatedBy": "Ирина",
-  "comment": "б2б4",
+  "revision": 1796360922935,
+  "updatedAt": "2026-12-04T05:08:42.935Z",
+  "updatedBy": "Мария",
+  "comment": "",
   "state": {
     "version": 8,
     "alloc": {},
@@ -268,6 +268,13 @@
           "curdProduct": {
             "d": 3,
             "annualPlan": 36
+          }
+        }
+      },
+      "s10012": {
+        "c": {
+          "pastryCurd": {
+            "annualPlan": 100
           }
         }
       }
