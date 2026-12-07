@@ -1,6 +1,6 @@
 {
-  "revision": 1796387378422,
-  "updatedAt": "2026-12-04T12:29:38.422Z",
+  "revision": 1796653039316,
+  "updatedAt": "2026-12-07T14:17:19.316Z",
   "updatedBy": "Мария",
   "comment": "",
   "state": {
@@ -9,9 +9,9 @@
     "links": {},
     "preset": "Свой",
     "organic": 0,
-    "core": 0,
+    "core": 70,
     "cross": 0,
-    "fresh": 0,
+    "fresh": 40,
     "win": 100,
     "cm": 1,
     "fm": 1,
