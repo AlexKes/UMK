@@ -1,6 +1,6 @@
 {
-  "revision": 1796653039316,
-  "updatedAt": "2026-12-07T14:17:19.316Z",
+  "revision": 1796670307773,
+  "updatedAt": "2026-12-07T19:05:07.773Z",
   "updatedBy": "Мария",
   "comment": "",
   "state": {
@@ -9,9 +9,9 @@
     "links": {},
     "preset": "Свой",
     "organic": 0,
-    "core": 70,
-    "cross": 0,
-    "fresh": 40,
+    "core": 30,
+    "cross": 10,
+    "fresh": 5,
     "win": 100,
     "cm": 1,
     "fm": 1,
@@ -62,7 +62,7 @@
         "c": {
           "mix": {
             "d": 5,
-            "annualPlan": 60
+            "annualPlan": 20
           }
         }
       },
@@ -295,7 +295,8 @@
       "r215": {
         "c": {
           "mix": {
-            "annualPlan": 200
+            "d": 8.333333333333334,
+            "annualPlan": 100
           }
         }
       },
@@ -323,7 +324,7 @@
         "c": {
           "mix": {
             "d": 6.666666666666667,
-            "annualPlan": 80
+            "annualPlan": 40
           },
           "mascarpone": {
             "d": 5,
@@ -460,7 +461,7 @@
         "c": {
           "mix": {
             "d": 20,
-            "annualPlan": 240
+            "annualPlan": 40
           }
         }
       },
