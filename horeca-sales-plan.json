@@ -1,16 +1,29 @@
 {
-  "revision": 1796219494064,
-  "updatedAt": "2026-12-02T13:51:34.064Z",
+  "revision": 1797414830717,
+  "updatedAt": "2026-12-16T09:53:50.717Z",
   "updatedBy": "Пользователь",
   "comment": "",
   "plan": {
     "version": 3,
     "assortment": 12,
     "dataset": "Foodservice-2027",
-    "points": null,
-    "depth": null,
+    "points": 10,
+    "depth": 90,
     "startShare": 0,
-    "catGoals": {},
+    "catGoals": {
+      "mix": {
+        "points": 10,
+        "depth": 100
+      },
+      "mascarpone": {
+        "points": 10,
+        "depth": 100
+      },
+      "mozz": {
+        "points": 10,
+        "depth": 100
+      }
+    },
     "preset": "Свой",
     "organic": 0,
     "core": 0,
@@ -62,6 +75,27 @@
             "d": 20,
             "points": 100,
             "depth": 100
+          }
+        }
+      },
+      "f21": {
+        "c": {
+          "mix": {
+            "points": 15,
+            "depth": 60
+          }
+        }
+      },
+      "f4": {
+        "c": {
+          "mix": {
+            "points": 0,
+            "depth": 0
+          },
+          "mozz": {
+            "d": 0,
+            "points": 0,
+            "depth": 0
           }
         }
       }
